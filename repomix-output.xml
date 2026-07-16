@@ -1,0 +1,4274 @@
+This file is a merged representation of a subset of the codebase, containing files not matching ignore patterns, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching these patterns are excluded: add.md
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+backend/
+  data/
+    cache.duckdb
+  memory/
+    chroma_db/
+      chroma.sqlite3
+    __init__.py
+    chroma_store.py
+    portfolio.py
+    watchlist.py
+  tools/
+    backtest.py
+    compare.py
+    document_intelligence.py
+    event_engine.py
+    institutional.py
+    knowledge_graph.py
+    macro.py
+    market_data.py
+    news.py
+    portfolio.py
+    quant.py
+    screener.py
+    sentiment.py
+    technical.py
+    valuation.py
+  .env
+  agent.py
+  celery_app.py
+  crawler.py
+  init_db.py
+  main.py
+  requirements.txt
+  schemas.py
+  scratch_run_invoke.py
+  scratch_run.py
+  tasks.py
+  test_tata.py
+frontend/
+  .git/
+    hooks/
+      applypatch-msg.sample
+      commit-msg.sample
+      fsmonitor-watchman.sample
+      post-update.sample
+      pre-applypatch.sample
+      pre-commit.sample
+      pre-merge-commit.sample
+      pre-push.sample
+      pre-rebase.sample
+      pre-receive.sample
+      prepare-commit-msg.sample
+      push-to-checkout.sample
+      sendemail-validate.sample
+      update.sample
+    info/
+      exclude
+    logs/
+      refs/
+        heads/
+          main
+      HEAD
+    objects/
+      00/
+        4145cddf3f9db91b57b9cb596683c8eb420862
+      05/
+        e726d1b4201bc8c7716d2b058279676582e8c0
+      27/
+        149680076a77295106ea63f957aaed1c4b1f01
+      37/
+        0453c43f4f314fbb6ff3a8dcc03de5e86fa2f7
+      3f/
+        36f7c5c4cfb7fb3c745bfd7d38b2d21a8c441d
+      43/
+        c994c2d3617f947bcb5adf1933e21dabe46bb5
+      51/
+        74b28c565c285e3e312ec5178be64fbeca8398
+      52/
+        0a6378500902b888f6d381a0d32211d45b5047
+      56/
+        7f17b0d7c7fb662c16d4357dd74830caf2dccb
+      57/
+        08e841459c2923ceccb1fcce5ab16dedd7e199
+      5e/
+        f6a520780202a1d6addd833d800ccb1ecac0bb
+      61/
+        e36849cf7cfa9f1f71b4a3964a4953e3e243d3
+      71/
+        8d6fea4835ec2d246af9800eddb7ffb276240c
+      77/
+        053960334e2e34dc584dea8019925c3b4ccca9
+      8b/
+        d0e39085d5260e7f8faffcad2fdc45e10aef33
+      8c/
+        1833b228f14d15ce7d366f7d074fe9d18ed810
+      8f/
+        8d07d25a701cc0879222fe43f135f700c03654
+      97/
+        6eb90df142ef2c4f3f39cee8b0e4c4f4771b62
+      a2/
+        dc41ecee5ec435200fe7cba2bde4107f823774
+      b2/
+        b2a44f6ebc70c450043c05a002e7a93ba5d651
+      c8/
+        8f389de09f418da376598c42e8788d4fb6d172
+      cf/
+        9c65d3e0676a0169374d827f7abb97497789ef
+      e2/
+        15bc4ccf138bbc38ad58ad57e92135484b3c0f
+      e9/
+        ffa3083ad279ecf95fd8eae59cb253e9a539c4
+    refs/
+      heads/
+        main
+    COMMIT_EDITMSG
+    config
+    description
+    HEAD
+    index
+  public/
+    file.svg
+    globe.svg
+    next.svg
+    vercel.svg
+    window.svg
+  src/
+    app/
+      favicon.ico
+      globals.css
+      layout.tsx
+      page.tsx
+      TradingViewChart.tsx
+    components/
+      Chart.tsx
+  .gitignore
+  AGENTS.md
+  CLAUDE.md
+  eslint.config.mjs
+  next.config.ts
+  package.json
+  postcss.config.mjs
+  README.md
+  tsconfig.json
+test_agent.py
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="backend/memory/__init__.py">
+from .portfolio import PortfolioMemory
+</file>
+
+<file path="backend/memory/chroma_store.py">
+import os
+import chromadb
+from chromadb.config import Settings
+
+# Initialize ChromaDB in a persistent local directory
+CHROMA_PERSIST_DIR = os.path.join(os.path.dirname(__file__), "chroma_db")
+
+class VectorStore:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super(VectorStore, cls).__new__(cls)
+            cls._instance.client = chromadb.PersistentClient(
+                path=CHROMA_PERSIST_DIR,
+                settings=Settings(anonymized_telemetry=False)
+            )
+            # Create collections for different document types
+            cls._instance.filings_collection = cls._instance.client.get_or_create_collection(
+                name="filings",
+                metadata={"hnsw:space": "cosine"}
+            )
+            cls._instance.reports_collection = cls._instance.client.get_or_create_collection(
+                name="historical_reports",
+                metadata={"hnsw:space": "cosine"}
+            )
+        return cls._instance
+
+    @classmethod
+    def get_filings_collection(cls):
+        return cls().filings_collection
+
+    @classmethod
+    def get_reports_collection(cls):
+        return cls().reports_collection
+
+# Expose a global instance
+vector_store = VectorStore()
+</file>
+
+<file path="backend/memory/portfolio.py">
+import json
+import os
+
+MEMORY_FILE = "portfolio_memory.json"
+
+class PortfolioMemory:
+    @staticmethod
+    def get_holdings(user_id: str = "default") -> list:
+        """
+        Retrieve user's current holdings to contextualize advice.
+        """
+        if not os.path.exists(MEMORY_FILE):
+            return []
+        with open(MEMORY_FILE, "r") as f:
+            data = json.load(f)
+        return data.get(user_id, [])
+
+    @staticmethod
+    def add_holding(ticker: str, user_id: str = "default"):
+        """
+        Add a ticker to the user's portfolio memory.
+        """
+        if os.path.exists(MEMORY_FILE):
+            with open(MEMORY_FILE, "r") as f:
+                data = json.load(f)
+        else:
+            data = {}
+            
+        if user_id not in data:
+            data[user_id] = []
+            
+        if ticker not in data[user_id]:
+            data[user_id].append(ticker)
+            
+        with open(MEMORY_FILE, "w") as f:
+            json.dump(data, f)
+        
+        return f"Added {ticker} to memory."
+</file>
+
+<file path="backend/memory/watchlist.py">
+import sqlite3
+import os
+
+DB_PATH = os.path.join(os.path.dirname(__file__), "watchlist.db")
+
+def init_db():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS watchlist (
+            ticker TEXT PRIMARY KEY,
+            last_price REAL,
+            last_checked TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+def add_to_watchlist(ticker: str):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("INSERT OR IGNORE INTO watchlist (ticker, last_price) VALUES (?, 0.0)", (ticker,))
+    conn.commit()
+    conn.close()
+
+def get_watchlist():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("SELECT ticker, last_price FROM watchlist")
+    rows = cursor.fetchall()
+    conn.close()
+    return rows
+
+def update_last_price(ticker: str, price: float):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("UPDATE watchlist SET last_price = ?, last_checked = CURRENT_TIMESTAMP WHERE ticker = ?", (price, ticker))
+    conn.commit()
+    conn.close()
+
+# Initialize on import
+init_db()
+</file>
+
+<file path="backend/tools/backtest.py">
+import vectorbt as vbt
+import yfinance as yf
+import pandas as pd
+import numpy as np
+
+class BacktestTool:
+    """
+    Runs historical backtests using vectorbt to validate technical signals mathematically.
+    """
+    
+    @staticmethod
+    def run_backtests(ticker: str, period="2y") -> dict:
+        """
+        Runs both SMA Crossover and RSI Mean-Reversion backtests to provide a robust technical verdict.
+        """
+        try:
+            clean_ticker = ticker
+            data = yf.download(clean_ticker, period=period, progress=False)
+            if data.empty:
+                return {"error": f"No price data found for {ticker} to backtest."}
+                
+            close_prices = data['Close']
+            if isinstance(close_prices, pd.DataFrame):
+                close_prices = close_prices.squeeze()
+                
+            if len(close_prices) < 200:
+                 return {"error": f"Not enough data points ({len(close_prices)}) for a robust backtest."}
+
+            results = {}
+
+            # --- 1. SMA 50/200 Crossover ---
+            fast_ma = vbt.MA.run(close_prices, 50)
+            slow_ma = vbt.MA.run(close_prices, 200)
+            sma_entries = fast_ma.ma_crossed_above(slow_ma)
+            sma_exits = fast_ma.ma_crossed_below(slow_ma)
+            sma_pf = vbt.Portfolio.from_signals(close_prices, sma_entries, sma_exits, init_cash=10000, fees=0.001, freq='d')
+            sma_stats = sma_pf.stats()
+            
+            results["SMA_Crossover"] = {
+                "total_return_pct": round(sma_stats.get('Total Return [%]', 0.0), 2),
+                "win_rate_pct": round(sma_stats.get('Win Rate [%]', 0.0), 2),
+                "max_drawdown_pct": round(sma_stats.get('Max Drawdown [%]', 0.0), 2)
+            }
+
+            # --- 2. RSI Mean Reversion (Buy < 30, Sell > 70) ---
+            rsi = vbt.RSI.run(close_prices, window=14)
+            rsi_entries = rsi.rsi_crossed_below(30)
+            rsi_exits = rsi.rsi_crossed_above(70)
+            rsi_pf = vbt.Portfolio.from_signals(close_prices, rsi_entries, rsi_exits, init_cash=10000, fees=0.001, freq='d')
+            rsi_stats = rsi_pf.stats()
+            
+            results["RSI_Mean_Reversion"] = {
+                "total_return_pct": round(rsi_stats.get('Total Return [%]', 0.0), 2),
+                "win_rate_pct": round(rsi_stats.get('Win Rate [%]', 0.0), 2),
+                "max_drawdown_pct": round(rsi_stats.get('Max Drawdown [%]', 0.0), 2)
+            }
+            
+            # --- Synthesis ---
+            avg_win_rate = (results["SMA_Crossover"]["win_rate_pct"] + results["RSI_Mean_Reversion"]["win_rate_pct"]) / 2
+            results["summary"] = f"Over {period}, SMA Crossover returned {results['SMA_Crossover']['total_return_pct']}%, while RSI Mean-Reversion returned {results['RSI_Mean_Reversion']['total_return_pct']}%. Average strategy win rate is {round(avg_win_rate, 2)}%."
+            
+            return results
+            
+        except Exception as e:
+            return {"error": f"Backtest failed: {str(e)}"}
+</file>
+
+<file path="backend/tools/compare.py">
+from typing import List, Dict, Any
+from .market_data import MarketDataTool
+import pandas as pd
+
+class CompareTool:
+    @staticmethod
+    def compare_companies(tickers: List[str]) -> str:
+        """
+        Compare multiple companies across key financial metrics.
+        Returns a markdown table string for easy LLM formatting.
+        """
+        data = []
+        for ticker in tickers:
+            info = MarketDataTool.get_company_info(ticker)
+            if "error" in info:
+                continue
+                
+            data.append({
+                "Ticker": ticker,
+                "Name": info.get("name", "N/A"),
+                "Sector": info.get("sector", "N/A"),
+                "Mkt Cap": info.get("marketCap", "N/A"),
+                "PE (Fwd)": info.get("forwardPE", "N/A"),
+                "PE (Trail)": info.get("trailingPE", "N/A"),
+                "Div Yield": info.get("dividendYield", "N/A"),
+                "Beta": info.get("beta", "N/A")
+            })
+            
+        if not data:
+            return "Could not retrieve data for the requested tickers."
+            
+        df = pd.DataFrame(data)
+        return df.to_markdown(index=False)
+</file>
+
+<file path="backend/tools/document_intelligence.py">
+import json
+from typing import List, Dict, Any
+import os
+
+try:
+    from llama_index.core import VectorStoreIndex, Document, StorageContext, load_index_from_storage
+    from llama_index.core.node_parser import SentenceSplitter
+    # Fallback to local storage if vector db isn't setup
+    LLAMA_INDEX_AVAILABLE = True
+except ImportError:
+    LLAMA_INDEX_AVAILABLE = False
+
+PERSIST_DIR = "./storage"
+
+class DocumentIntelligenceTool:
+    @staticmethod
+    def _get_index():
+        if not LLAMA_INDEX_AVAILABLE:
+            return None
+        if not os.path.exists(PERSIST_DIR):
+            return None
+        storage_context = StorageContext.from_defaults(persist_dir=PERSIST_DIR)
+        return load_index_from_storage(storage_context)
+
+    @staticmethod
+    def search_filings(query: str, ticker: str = None, k: int = 3) -> str:
+        """
+        Uses RAG to search for recent SEBI filings, earnings transcripts, or reports.
+        """
+        if not LLAMA_INDEX_AVAILABLE:
+            return "LlamaIndex not installed. RAG search is unavailable."
+            
+        index = DocumentIntelligenceTool._get_index()
+        if not index:
+            return "No documents ingested yet. Please use ingest_document first."
+            
+        query_engine = index.as_query_engine(similarity_top_k=k)
+        
+        search_query = f"Regarding {ticker}: {query}" if ticker else query
+        
+        try:
+            response = query_engine.query(search_query)
+            return str(response)
+        except Exception as e:
+            return f"Error during RAG search: {str(e)}"
+            
+    @staticmethod
+    def ingest_document(text: str, ticker: str, source_name: str):
+        """
+        Ingests a document into the RAG vector store.
+        """
+        if not LLAMA_INDEX_AVAILABLE:
+            return "LlamaIndex not installed."
+            
+        doc = Document(text=text, metadata={"ticker": ticker, "source": source_name})
+        
+        index = DocumentIntelligenceTool._get_index()
+        if index:
+            index.insert(doc)
+            index.storage_context.persist(persist_dir=PERSIST_DIR)
+        else:
+            parser = SentenceSplitter()
+            nodes = parser.get_nodes_from_documents([doc])
+            index = VectorStoreIndex(nodes)
+            index.storage_context.persist(persist_dir=PERSIST_DIR)
+            
+        return f"Successfully ingested {source_name} for {ticker}."
+</file>
+
+<file path="backend/tools/event_engine.py">
+import json
+import yfinance as yf
+import pandas as pd
+from typing import Dict, Any
+
+class EventEngineTool:
+    @staticmethod
+    def get_corporate_actions(ticker: str) -> str:
+        """
+        Track real dividends, splits, and earnings events using Yahoo Finance.
+        """
+        if not ticker.endswith(".NS") and not ticker.endswith(".BO"):
+            ticker = f"{ticker}.NS"
+            
+        try:
+            stock = yf.Ticker(ticker)
+            actions = stock.actions
+            events = []
+            
+            # Get historical dividends and splits (last 5)
+            if not actions.empty:
+                actions = actions.tail(5).reset_index()
+                for _, row in actions.iterrows():
+                    date = row['Date'].strftime('%Y-%m-%d')
+                    if row['Dividends'] > 0:
+                        events.append({"date": date, "type": "Dividend", "details": f"Rs {row['Dividends']} per share"})
+                    if row['Stock Splits'] > 0:
+                        events.append({"date": date, "type": "Stock Split", "details": f"Ratio {row['Stock Splits']}"})
+                        
+            # Get upcoming earnings calendar
+            calendar = stock.calendar
+            if isinstance(calendar, dict) and 'Earnings Date' in calendar:
+                dates = calendar['Earnings Date']
+                for d in dates:
+                    events.append({"date": d.strftime('%Y-%m-%d'), "type": "Earnings", "details": "Expected Earnings Report"})
+                    
+            if not events:
+                return json.dumps({"ticker": ticker, "events": [], "message": "No recent corporate actions found."})
+                
+            # Sort by date descending
+            events = sorted(events, key=lambda x: x['date'], reverse=True)
+            return json.dumps({"ticker": ticker, "events": events})
+            
+        except Exception as e:
+            return json.dumps({"error": f"Failed to fetch corporate actions for {ticker}: {str(e)}"})
+</file>
+
+<file path="backend/tools/institutional.py">
+import requests
+import json
+import traceback
+
+class InstitutionalTool:
+    """
+    Tracks Foreign Institutional Investors (FII) and Domestic Institutional Investors (DII)
+    daily activity on the Indian market.
+    """
+    
+    @staticmethod
+    def get_fii_dii_flow() -> str:
+        """
+        Fetches the latest FII/DII net buy/sell cash market activity.
+        """
+        try:
+            # NSE requires a valid session cookie from the homepage first
+            headers = {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+                'Accept-Language': 'en-US,en;q=0.5',
+            }
+            s = requests.Session()
+            s.get("https://www.nseindia.com", headers=headers, timeout=10)
+            
+            api_url = "https://www.nseindia.com/api/fiidiiTradeReact"
+            response = s.get(api_url, headers=headers, timeout=10)
+            
+            if response.status_code == 200:
+                data = response.json()
+                return json.dumps(data)
+            else:
+                return f"Failed to fetch FII/DII data from NSE. Status Code: {response.status_code}"
+        except Exception as e:
+            return f"Error fetching FII/DII flow: {str(e)}"
+</file>
+
+<file path="backend/tools/knowledge_graph.py">
+import json
+import yfinance as yf
+
+class KnowledgeGraphTool:
+    @staticmethod
+    def get_company_relationships(entity_name: str) -> str:
+        """
+        Dynamically builds a mini knowledge graph (industry peers, sector, officers)
+        for a company using real Yahoo Finance metadata.
+        """
+        ticker = entity_name.upper()
+        if not ticker.endswith(".NS") and not ticker.endswith(".BO"):
+            ticker = f"{ticker}.NS"
+            
+        try:
+            stock = yf.Ticker(ticker)
+            info = stock.info
+            
+            if not info:
+                return json.dumps({"error": f"Entity {ticker} not found."})
+                
+            relationships = []
+            
+            # Sector and Industry
+            sector = info.get("sector")
+            industry = info.get("industry")
+            if sector:
+                relationships.append({"entity": sector, "relation": "operates_in_sector", "direction": "outgoing"})
+            if industry:
+                relationships.append({"entity": industry, "relation": "operates_in_industry", "direction": "outgoing"})
+                
+            # Key Officers (Subsidiary/Management relationships)
+            officers = info.get("companyOfficers", [])
+            for officer in officers[:3]:
+                relationships.append({"entity": officer.get("name"), "relation": "managed_by", "direction": "outgoing"})
+                
+            return json.dumps({"entity": ticker, "relationships": relationships})
+            
+        except Exception as e:
+            return json.dumps({"error": f"Failed to build graph for {ticker}: {str(e)}"})
+</file>
+
+<file path="backend/tools/macro.py">
+import yfinance as yf
+import datetime
+from typing import Dict, Any
+import pandas as pd
+import pandas_datareader.data as web
+
+class MacroTool:
+    # India Economic Macro Series (FRED)
+    # INDCPIALLMINMEI = India Consumer Price Index (CPI)
+    # INTDSRINM193N = India Interest Rate (Repo Rate equivalent proxy)
+    
+    # Market Indices (Yahoo)
+    # ^NSEI = Nifty 50
+    # ^INDIAVIX = India VIX
+    
+    @staticmethod
+    def get_macro_indicator(series_id: str = "^NSEI", days_back: int = 365) -> str:
+        """
+        Fetches macroeconomic context for the Indian market.
+        Supports Yahoo Finance tickers (e.g. ^NSEI) or FRED Series IDs (e.g. INDCPIALLMINMEI).
+        """
+        try:
+            if series_id in ["INDCPIALLMINMEI", "INTDSRINM193N"]:
+                # Fetch Economic Data from FRED
+                end = datetime.datetime.now()
+                start = end - datetime.timedelta(days=days_back)
+                data = web.DataReader(series_id, 'fred', start, end)
+                if data.empty:
+                    return f"No data found for FRED series: {series_id}"
+                latest = data.tail(5).reset_index()
+                latest['DATE'] = latest['DATE'].dt.strftime('%Y-%m-%d')
+                return latest.to_json(orient="records")
+            else:
+                # Fetch Market Data from Yahoo
+                data = yf.download(series_id, period=f"{days_back}d", progress=False)
+                if data.empty:
+                    return f"No data found for macro series: {series_id}"
+                latest = data.tail(5).reset_index()
+                if 'Date' in latest.columns:
+                    latest['Date'] = latest['Date'].dt.strftime('%Y-%m-%d')
+                if isinstance(latest.columns, pd.MultiIndex):
+                    latest.columns = [col[0] for col in latest.columns]
+                return latest.to_json(orient="records")
+        except Exception as e:
+            return f"Error fetching macro data for {series_id}: {str(e)}"
+</file>
+
+<file path="backend/tools/market_data.py">
+import os
+import duckdb
+from typing import Dict, Any, List
+from openbb import obb
+
+def format_indian_ticker(ticker: str) -> str:
+    """Ensure the ticker has the correct suffix for Indian markets if not provided."""
+    ticker = ticker.upper()
+    if not ticker.endswith(".NS") and not ticker.endswith(".BO"):
+        return f"{ticker}.NS"
+    return ticker
+
+# Initialize DuckDB for time-series caching persistently
+db_path = os.path.join(os.path.dirname(__file__), '..', 'data', 'cache.duckdb')
+os.makedirs(os.path.dirname(db_path), exist_ok=True)
+ts_db = duckdb.connect(db_path)
+ts_db.execute("CREATE TABLE IF NOT EXISTS price_cache (ticker VARCHAR, period VARCHAR, interval VARCHAR, data JSON)")
+
+class MarketDataTool:
+    @staticmethod
+    def get_stock_price_history(ticker: str, period: str = "1y", interval: str = "1d") -> str:
+        """
+        Fetch historical price data (OHLCV) for a given stock using OpenBB, with DuckDB caching.
+        """
+        ticker = format_indian_ticker(ticker)
+        
+        # Check cache
+        cache_query = f"SELECT data FROM price_cache WHERE ticker='{ticker}' AND period='{period}' AND interval='{interval}'"
+        try:
+            cached = ts_db.execute(cache_query).fetchone()
+            if cached:
+                return cached[0]
+        except Exception:
+            pass
+            
+        try:
+            res = obb.equity.price.historical(symbol=ticker, provider='yfinance')
+            if res.to_df().empty:
+                return f"No price data found for {ticker}."
+            df = res.to_df().reset_index()
+            # OpenBB returns 'date' as index, which reset_index makes a column
+            df['date'] = df['date'].dt.strftime('%Y-%m-%d')
+            json_data = df.to_json(orient="records")
+            
+            # Save to cache
+            ts_db.execute("INSERT INTO price_cache VALUES (?, ?, ?, ?)", [ticker, period, interval, json_data])
+            
+            return json_data
+        except Exception as e:
+            return f"Error fetching price data for {ticker}: {str(e)}"
+
+    @staticmethod
+    def get_financial_statements(ticker: str) -> Dict[str, Any]:
+        """
+        Fetch comprehensive financial statements using OpenBB: Income Statement, Balance Sheet, Cash Flow.
+        """
+        ticker = format_indian_ticker(ticker)
+        try:
+            inc_res = obb.equity.fundamental.income(symbol=ticker, provider='yfinance')
+            bal_res = obb.equity.fundamental.balance(symbol=ticker, provider='yfinance')
+            cash_res = obb.equity.fundamental.cash(symbol=ticker, provider='yfinance')
+            
+            return {
+                "income_statement": inc_res.to_df().to_dict(orient="records") if inc_res else {},
+                "balance_sheet": bal_res.to_df().to_dict(orient="records") if bal_res else {},
+                "cash_flow": cash_res.to_df().to_dict(orient="records") if cash_res else {}
+            }
+        except Exception as e:
+            return {"error": f"Error fetching financials for {ticker}: {str(e)}"}
+
+    @staticmethod
+    def get_company_info(ticker: str) -> Dict[str, Any]:
+        """
+        Fetch company metadata, basic valuation ratios, and description using OpenBB.
+        """
+        ticker = format_indian_ticker(ticker)
+        try:
+            res = obb.equity.profile(symbol=ticker, provider='yfinance')
+            df = res.to_df()
+            if not df.empty:
+                return df.to_dict(orient="records")[0]
+            return {"error": "No profile found."}
+        except Exception as e:
+            return {"error": f"Error fetching company info for {ticker}: {str(e)}"}
+</file>
+
+<file path="backend/tools/news.py">
+from typing import List, Dict, Any
+import requests
+import feedparser
+import urllib.parse
+from bs4 import BeautifulSoup
+import datetime
+
+class NewsTool:
+    """
+    Primary Source Ingestion Tool.
+    Crawls official sources and recent news via Google News RSS.
+    """
+    
+    @staticmethod
+    def get_latest_news(ticker: str, limit: int = 5) -> List[Dict[str, str]]:
+        """
+        Fetches the latest news and corporate announcements for a specific ticker.
+        """
+        ticker_sym = ticker.upper()
+        if ticker_sym.endswith(".NS") or ticker_sym.endswith(".BO"):
+            company_name = ticker_sym.split('.')[0]
+        else:
+            company_name = ticker_sym
+            
+        news_items = []
+        try:
+            query = f'"{company_name}" AND ("Earnings" OR "Annual Report" OR "Stock" OR "NSE" OR "BSE")'
+            encoded_query = urllib.parse.quote(query)
+            rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=en-IN&gl=IN&ceid=IN:en"
+            
+            feed = feedparser.parse(rss_url)
+            
+            for item in feed.entries[:limit]:
+                link = item.link
+                title = item.title
+                published = item.get('published', datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ"))
+                source = item.get('source', {}).get('title', 'Google News')
+                
+                content = ""
+                # Attempt to fetch full content, but gracefully fallback to title if blocked
+                try:
+                    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+                    response = requests.get(link, headers=headers, timeout=5)
+                    if response.status_code == 200:
+                        soup = BeautifulSoup(response.content, 'html.parser')
+                        paragraphs = soup.find_all('p')
+                        content = "\n".join([p.get_text() for p in paragraphs])
+                except Exception:
+                    pass
+                
+                if not content.strip():
+                    content = title
+                    
+                news_items.append({
+                    "title": title,
+                    "link": link,
+                    "published": published,
+                    "summary": title, # Simplified summary
+                    "content": content[:1500], # Limit content length
+                    "source": source
+                })
+                
+            return news_items
+        except Exception as e:
+            return [{"title": "Error fetching news", "published": "", "source": "System", "content": str(e), "link": ""}]
+</file>
+
+<file path="backend/tools/portfolio.py">
+import pandas as pd
+from pypfopt.efficient_frontier import EfficientFrontier
+from pypfopt import risk_models
+from pypfopt import expected_returns
+from typing import List, Dict, Any
+import yfinance as yf
+
+class PortfolioTool:
+    @staticmethod
+    def optimize_portfolio(tickers: List[str], period: str = "5y") -> Dict[str, Any]:
+        """
+        Calculates the optimal portfolio weights for maximum Sharpe ratio using PyPortfolioOpt.
+        """
+        try:
+            # Ensure Indian ticker formatting
+            formatted_tickers = []
+            for t in tickers:
+                t = t.upper()
+                if not t.endswith(".NS") and not t.endswith(".BO"):
+                    formatted_tickers.append(f"{t}.NS")
+                else:
+                    formatted_tickers.append(t)
+                    
+            if len(formatted_tickers) < 2:
+                return {"error": "Need at least 2 tickers for portfolio optimization."}
+
+            # Download historical prices
+            df = yf.download(formatted_tickers, period=period)['Close']
+            
+            # Handle potential multi-index issues from yfinance or missing data
+            if isinstance(df.columns, pd.MultiIndex):
+                df.columns = df.columns.droplevel(0)
+                
+            df = df.dropna()
+
+            if df.empty:
+                return {"error": "Could not fetch enough historical data for these tickers."}
+
+            # Calculate expected returns and sample covariance
+            mu = expected_returns.mean_historical_return(df)
+            S = risk_models.sample_cov(df)
+
+            # Optimize for maximal Sharpe ratio
+            ef = EfficientFrontier(mu, S)
+            raw_weights = ef.max_sharpe()
+            cleaned_weights = ef.clean_weights()
+
+            # Get performance metrics
+            expected_annual_return, annual_volatility, sharpe_ratio = ef.portfolio_performance()
+
+            return {
+                "optimized_weights": dict(cleaned_weights),
+                "expected_annual_return": f"{expected_annual_return*100:.2f}%",
+                "annual_volatility": f"{annual_volatility*100:.2f}%",
+                "sharpe_ratio": f"{sharpe_ratio:.2f}"
+            }
+        except Exception as e:
+            return {"error": f"Portfolio optimization failed: {str(e)}"}
+</file>
+
+<file path="backend/tools/quant.py">
+import numpy as np
+import pandas as pd
+from openbb import obb
+import quantstats as qs
+from typing import Dict, Any
+
+class QuantTool:
+    @staticmethod
+    def _get_returns(ticker: str) -> pd.Series:
+        ticker = ticker.upper()
+        if not ticker.endswith(".NS") and not ticker.endswith(".BO"):
+            ticker += ".NS"
+        try:
+            res = obb.equity.price.historical(symbol=ticker, provider='yfinance')
+            df = res.to_df()
+            if df.empty:
+                return pd.Series(dtype=float)
+            
+            close_col = 'close' if 'close' in df.columns else 'Close'
+            prices = df[close_col]
+            return prices.pct_change().dropna()
+        except Exception:
+            return pd.Series(dtype=float)
+
+    @staticmethod
+    def get_quant_metrics(ticker: str) -> Dict[str, Any]:
+        """
+        Uses QuantStats to compute institutional grade risk metrics (Sharpe, Sortino, Max Drawdown, VaR).
+        """
+        returns = QuantTool._get_returns(ticker)
+        if returns.empty:
+            return {"error": "Insufficient data"}
+            
+        try:
+            return {
+                "sharpe_ratio": round(qs.stats.sharpe(returns), 2),
+                "sortino_ratio": round(qs.stats.sortino(returns), 2),
+                "max_drawdown": f"{round(qs.stats.max_drawdown(returns) * 100, 2)}%",
+                "volatility": f"{round(qs.stats.volatility(returns) * 100, 2)}%",
+                "cagr": f"{round(qs.stats.cagr(returns) * 100, 2)}%",
+                "value_at_risk_95": f"{round(qs.stats.value_at_risk(returns) * 100, 2)}%"
+            }
+        except Exception as e:
+            return {"error": f"QuantStats failed: {str(e)}"}
+</file>
+
+<file path="backend/tools/screener.py">
+import os
+import duckdb
+import pandas as pd
+import yfinance as yf
+from typing import List, Dict, Any
+
+db_path = os.path.join(os.path.dirname(__file__), '..', 'data', 'cache.duckdb')
+os.makedirs(os.path.dirname(db_path), exist_ok=True)
+conn = duckdb.connect(db_path)
+conn.execute("""
+CREATE TABLE IF NOT EXISTS fundamentals (
+    ticker VARCHAR PRIMARY KEY, 
+    roce DOUBLE, 
+    pe DOUBLE, 
+    debt_to_equity DOUBLE, 
+    market_cap DOUBLE,
+    revenue_growth DOUBLE,
+    price_change_52w DOUBLE
+)
+""")
+
+class ScreenerTool:
+    @staticmethod
+    def run_screen(criteria: str) -> str:
+        """
+        Runs a Multi-Factor model on cached stocks to generate Quality, Value, Momentum, and Risk scores.
+        Returns a ranked list of stocks. 
+        """
+        try:
+            # Fetch all cached fundamentals
+            df = conn.execute("SELECT * FROM fundamentals").fetchdf()
+            if df.empty:
+                return "No fundamental data available for screening. Run ingestion first."
+                
+            # Impute missing values
+            df = df.fillna(0)
+            
+            # 1. Quality Score (High ROCE, Low Debt)
+            df['quality_score'] = (df['roce'] / df['roce'].max()) * 50 - (df['debt_to_equity'] / df['debt_to_equity'].replace(0, 1).max()) * 50
+            
+            # 2. Value Score (Low P/E)
+            df['value_score'] = 100 - (df['pe'] / df['pe'].max() * 100)
+            
+            # 3. Momentum Score (52w price change)
+            df['momentum_score'] = (df['price_change_52w'] / df['price_change_52w'].replace(0, 1).max()) * 100
+            
+            # 4. Risk Score (High Debt = High Risk)
+            df['risk_score'] = (df['debt_to_equity'] / df['debt_to_equity'].replace(0, 1).max()) * 100
+            
+            # Overall AI Score
+            df['ai_score'] = (df['quality_score'] * 0.4) + (df['value_score'] * 0.3) + (df['momentum_score'] * 0.3)
+            
+            # Sort by AI Score descending
+            ranked_df = df.sort_values(by='ai_score', ascending=False)
+            
+            # Select top 10
+            top_stocks = ranked_df[['ticker', 'ai_score', 'quality_score', 'value_score', 'momentum_score', 'risk_score']].head(10)
+            return top_stocks.to_json(orient="records")
+            
+        except Exception as e:
+            return f"Screener Error: {str(e)}"
+</file>
+
+<file path="backend/tools/sentiment.py">
+import random
+from typing import List, Dict, Any
+import json
+import logging
+import asyncio
+
+logger = logging.getLogger(__name__)
+
+class SentimentTool:
+    @staticmethod
+    def analyze_sentiment(texts: List[str]) -> List[Dict[str, Any]]:
+        """
+        [REAL MODEL] Analyzes sentiment of given texts using Gemini LLM.
+        """
+        if not texts:
+            return []
+            
+        from langchain_google_genai import ChatGoogleGenerativeAI
+        from langchain_core.messages import SystemMessage, HumanMessage
+        from pydantic import BaseModel
+        
+        class SentimentScore(BaseModel):
+            polarity: float
+            label: str
+            
+        class SentimentResponse(BaseModel):
+            results: List[SentimentScore]
+            
+        try:
+            llm = ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite", temperature=0)
+            structured_llm = llm.with_structured_output(SentimentResponse)
+            
+            prompt = f"Analyze the sentiment for the following {len(texts)} texts and return the polarity (-1.0 to 1.0) and label (positive/neutral/negative) for each one exactly in the same order.\n\nTexts:\n"
+            for i, text in enumerate(texts):
+                prompt += f"{i+1}. {text[:500]}\n"
+                
+            res = structured_llm.invoke([HumanMessage(content=prompt)])
+            
+            output = []
+            for item in res.results:
+                output.append({"polarity": item.polarity, "label": item.label})
+                
+            # If for some reason LLM returned fewer results, pad it
+            while len(output) < len(texts):
+                output.append({"polarity": 0.0, "label": "neutral"})
+                
+            return output[:len(texts)]
+        except Exception as e:
+            logger.error(f"Failed to analyze sentiment: {e}")
+            return [{"polarity": 0.0, "label": "neutral"} for _ in texts]
+</file>
+
+<file path="backend/tools/technical.py">
+import pandas as pd
+from ta.trend import SMAIndicator, MACD
+from ta.momentum import RSIIndicator
+
+class TechnicalAnalysisTool:
+    @staticmethod
+    def calculate_indicators(price_data_json: str) -> str:
+        """
+        Takes JSON string of OHLCV data and calculates basic technical indicators using the 'ta' library:
+        - SMA (50, 200)
+        - RSI (14)
+        - MACD
+        Returns JSON string of the latest data points with indicators.
+        """
+        try:
+            df = pd.read_json(price_data_json)
+            if df.empty or len(df) < 200:
+                return "Not enough price history for technical analysis (need 200+ periods)."
+            
+            # Handle OpenBB lowercase 'close' vs Yahoo 'Close'
+            close_col = 'close' if 'close' in df.columns else 'Close'
+            
+            # Simple Moving Averages
+            df['SMA_50'] = SMAIndicator(close=df[close_col], window=50).sma_indicator()
+            df['SMA_200'] = SMAIndicator(close=df[close_col], window=200).sma_indicator()
+            
+            # RSI
+            df['RSI_14'] = RSIIndicator(close=df[close_col], window=14).rsi()
+            
+            # MACD
+            macd = MACD(close=df[close_col])
+            df['MACD'] = macd.macd()
+            df['MACD_Signal'] = macd.macd_signal()
+            
+            # Drop rows with NaN (from rolling windows) and return the last 10 days to save context
+            df_latest = df.dropna().tail(10)
+            
+            # Convert Date back to string if needed
+            date_col = 'date' if 'date' in df_latest.columns else 'Date'
+            if date_col in df_latest.columns and pd.api.types.is_datetime64_any_dtype(df_latest[date_col]):
+                df_latest[date_col] = df_latest[date_col].dt.strftime('%Y-%m-%d')
+                
+            return df_latest.to_json(orient="records")
+        except Exception as e:
+            return f"Error calculating technical indicators: {str(e)}"
+</file>
+
+<file path="backend/tools/valuation.py">
+from typing import Dict, Any
+
+class ValuationTool:
+    @staticmethod
+    def calculate_piotroski_score(financials: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Calculates a pseudo Piotroski F-Score to assess financial strength.
+        Requires comprehensive financials from Yahoo Finance.
+        """
+        score = 0
+        details = []
+        try:
+            inc_stmt = financials.get('income_statement', {})
+            bal_sheet = financials.get('balance_sheet', {})
+            cf_stmt = financials.get('cash_flow', {})
+            
+            # Simple heuristic since full multi-year data might be messy to parse deeply
+            # We'll assign points if net income is positive and operating cash flow is positive
+            net_income = inc_stmt.get('Net Income')
+            if isinstance(net_income, dict):
+                # get most recent year
+                years = sorted(net_income.keys(), reverse=True)
+                if years and net_income[years[0]] > 0:
+                    score += 1
+                    details.append("+1: Positive Net Income")
+                else:
+                    details.append("0: Negative or Missing Net Income")
+                    
+            ocf = cf_stmt.get('Operating Cash Flow')
+            if isinstance(ocf, dict):
+                years = sorted(ocf.keys(), reverse=True)
+                if years and ocf[years[0]] > 0:
+                    score += 1
+                    details.append("+1: Positive Operating Cash Flow")
+                else:
+                    details.append("0: Negative or Missing Operating Cash Flow")
+
+            details.append(f"Note: This is a partial Piotroski score (out of 2 calculated). Real score requires 2+ years of historical data.")
+            
+            # Scale up to 9 for the sake of the LLM prompt expecting 0-9
+            final_score = int((score / 2.0) * 9) if score > 0 else 0
+            
+            return {"score": final_score, "details": details}
+        except Exception as e:
+            return {"error": f"Failed to calculate Piotroski: {str(e)}"}
+    
+    @staticmethod
+    def calculate_graham_number(eps: float, bvps: float) -> float:
+        """
+        Calculates the Graham Number (Fair value for defensive investor).
+        Formula: sqrt(22.5 * EPS * Book Value Per Share)
+        """
+        if eps is None or bvps is None or eps < 0 or bvps < 0:
+            return 0.0
+        return round((22.5 * eps * bvps) ** 0.5, 2)
+        
+    @staticmethod
+    def calculate_dcf(free_cash_flow: float, growth_rate: float, discount_rate: float, terminal_growth: float, shares_outstanding: float, industry_wacc: float = 0.11, country_risk_premium: float = 0.02) -> float:
+        """
+        Simple 5-year DCF calculation incorporating Damodaran assumptions (CRP).
+        """
+        try:
+            if free_cash_flow <= 0:
+                return 0.0 # Negative FCF makes traditional DCF invalid
+                
+            # Adjust discount rate using CRP (Damodaran approach)
+            adjusted_discount_rate = max(discount_rate, industry_wacc) + country_risk_premium
+                
+            present_value = 0
+            # 5 years of projected cash flows
+            for year in range(1, 6):
+                projected_cf = free_cash_flow * ((1 + growth_rate) ** year)
+                present_value += projected_cf / ((1 + adjusted_discount_rate) ** year)
+                
+            # Terminal Value
+            terminal_value = (free_cash_flow * ((1 + growth_rate) ** 5) * (1 + terminal_growth)) / (adjusted_discount_rate - terminal_growth)
+            present_terminal_value = terminal_value / ((1 + adjusted_discount_rate) ** 5)
+            
+            total_enterprise_value = present_value + present_terminal_value
+            equity_value_per_share = total_enterprise_value / shares_outstanding
+            
+            return round(equity_value_per_share, 2)
+        except Exception as e:
+            return 0.0
+</file>
+
+<file path="backend/.env">
+GOOGLE_API_KEY="AIzaSyDAgdzhUez0W6vPIIy1gKLPf440KpiDzGA"
+</file>
+
+<file path="backend/agent.py">
+import json
+import operator
+from typing import Annotated, TypedDict, List, Sequence, Literal
+import os
+import asyncio
+from dotenv import load_dotenv
+
+from langchain_core.messages import BaseMessage, HumanMessage, AIMessage, SystemMessage
+from langchain_google_genai import ChatGoogleGenerativeAI
+from pydantic import BaseModel, Field
+from langgraph.graph import StateGraph, END, START, add_messages
+from langchain_core.runnables import RunnableConfig
+
+# Load environment variables
+load_dotenv()
+
+# Import tools
+from tools.market_data import MarketDataTool
+from tools.technical import TechnicalAnalysisTool
+from tools.news import NewsTool
+from tools.portfolio import PortfolioTool
+from tools.document_intelligence import DocumentIntelligenceTool
+from tools.quant import QuantTool
+from tools.macro import MacroTool
+from tools.sentiment import SentimentTool
+from tools.screener import ScreenerTool
+from tools.compare import CompareTool
+from tools.knowledge_graph import KnowledgeGraphTool
+from tools.event_engine import EventEngineTool
+from memory import PortfolioMemory
+
+llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash", temperature=0)
+
+class AgentState(TypedDict):
+    messages: Annotated[list[BaseMessage], add_messages]
+    intent: str
+    ticker: str
+    plan: list[str]
+    evidence: list[str]
+    bull_thesis: str
+    bear_thesis: str
+    debate_round: int
+    debate_history: list[str]
+    verdict: dict
+
+class IntentSchema(BaseModel):
+    intent: Literal["stock_analysis", "screener", "comparison", "general"] = Field(description="The intent of the user's query.")
+    ticker: str = Field(description="The main ticker symbol if applicable (e.g. RELIANCE.NS), else empty string.", default="")
+
+import requests
+
+def intent_classifier(state: AgentState):
+    """Classifies the user query and extracts exact ticker."""
+    last_user_message = next((m for m in reversed(state["messages"]) if isinstance(m, HumanMessage)), None)
+    if not last_user_message:
+        return {"intent": "general", "ticker": ""}
+        
+    # If this is a follow-up question (i.e., we already have a history), route directly to conversational response
+    if len(state["messages"]) > 2:
+        return {"intent": "follow_up", "ticker": state.get("ticker", "")}
+        
+    prompt = f"""Classify the following user query: '{last_user_message.content}'. 
+    Extract the main company name or ticker if they are asking about a specific stock.
+    Return the raw company name exactly as they typed it."""
+    
+    # Use LLM structured output to get intent and raw name
+    structured_llm = llm.with_structured_output(IntentSchema)
+    res = structured_llm.invoke(prompt)
+    
+    final_ticker = res.ticker
+    
+    # If a ticker/name was found, strictly resolve it via Yahoo Search
+    if final_ticker and res.intent in ["stock_analysis", "comparison"]:
+        try:
+            headers = {'User-Agent': 'Mozilla/5.0'}
+            search_res = requests.get(f'https://query2.finance.yahoo.com/v1/finance/search?q={final_ticker}&quotesCount=3&newsCount=0', headers=headers)
+            if search_res.status_code == 200:
+                data = search_res.json()
+                for quote in data.get('quotes', []):
+                    if quote.get('exchange') in ['NSE', 'BSE'] and "symbol" in quote:
+                        final_ticker = quote["symbol"]
+                        break
+        except Exception as e:
+            print(f"Ticker resolution error: {e}")
+            
+    return {"intent": res.intent, "ticker": final_ticker}
+
+def research_planner(state: AgentState):
+    """Deterministically plans the tools to run based on intent."""
+    intent = state.get("intent", "general")
+    
+    if intent == "stock_analysis":
+        plan = [
+            "get_company_metadata", 
+            "get_financial_statements", 
+            "get_stock_price_history",
+            "calculate_indicators",
+            "get_quant_metrics",
+            "analyze_news_sentiment",
+            "search_sebi_filings",
+            "run_backtest",
+            "get_fii_dii_flow"
+        ]
+    elif intent == "screener":
+        plan = ["screen_stocks"]
+    elif intent == "comparison":
+        plan = ["compare_stocks"]
+    else:
+        plan = []
+        
+    return {"plan": plan}
+
+def tool_execution_wrapper(tool_name: str, ticker: str):
+    """Helper to execute the mapped Python function directly based on string name."""
+    try:
+        if tool_name == "get_company_metadata":
+            from schemas import CompanyMetadata
+            data = MarketDataTool.get_company_info(ticker)
+            return {"type": "metadata", "data": CompanyMetadata(**data).model_dump() if "error" not in data else data}
+        elif tool_name == "get_financial_statements":
+            from schemas import FinancialStatements
+            data = MarketDataTool.get_financial_statements(ticker)
+            return {"type": "financials", "data": FinancialStatements(**data).model_dump() if "error" not in data else data}
+        elif tool_name == "get_stock_price_history":
+            # Just pass the JSON string for now, but tag it
+            return {"type": "price", "data": MarketDataTool.get_stock_price_history(ticker)}
+        elif tool_name == "calculate_indicators":
+            from schemas import TechnicalIndicators
+            price_json = MarketDataTool.get_stock_price_history(ticker, period="2y")
+            data = TechnicalAnalysisTool.calculate_indicators(price_json)
+            if isinstance(data, str) and "Error" in data:
+                return {"type": "technicals", "data": data}
+            # The tool currently returns a JSON string, let's parse it
+            if isinstance(data, str):
+                data = json.loads(data)
+            return {"type": "technicals", "data": TechnicalIndicators(**data).model_dump()}
+        elif tool_name == "get_quant_metrics":
+            from schemas import QuantMetrics
+            data = QuantTool.get_quant_metrics(ticker)
+            return {"type": "quant", "data": QuantMetrics(**data).model_dump() if "error" not in data else data}
+        elif tool_name == "analyze_news_sentiment":
+            from schemas import NewsItem
+            news = NewsTool.get_latest_news(ticker, limit=3)
+            texts_to_analyze = [n.get("content", n.get("summary", "")) for n in news]
+            texts_to_analyze = [t if t.strip() else n.get("title", "") for t, n in zip(texts_to_analyze, news)]
+            sentiment_list = SentimentTool.analyze_sentiment(texts_to_analyze)
+            
+            pydantic_news = []
+            for n, s in zip(news, sentiment_list):
+                if "error" not in s:
+                    n["sentiment"] = s
+                try:
+                    pydantic_news.append(NewsItem(**n).model_dump())
+                except:
+                    pass
+            return {"type": "news", "data": pydantic_news}
+        elif tool_name == "search_sebi_filings":
+            try:
+                from crawler import FilingCrawler
+                FilingCrawler.crawl_latest_news(ticker)
+            except Exception:
+                pass
+            return {"type": "filings", "data": DocumentIntelligenceTool.search_filings(ticker, ticker)}
+        elif tool_name == "screen_stocks":
+            return {"type": "screener", "data": ScreenerTool.run_screen(ticker)}
+        elif tool_name == "compare_stocks":
+            return {"type": "compare", "data": CompareTool.compare_companies([ticker])}
+        elif tool_name == "run_backtest":
+            from tools.backtest import BacktestTool
+            return {"type": "backtest", "data": BacktestTool.run_backtests(ticker)}
+        elif tool_name == "get_fii_dii_flow":
+            from tools.institutional import InstitutionalTool
+            return {"type": "institutional_flow", "data": InstitutionalTool.get_fii_dii_flow()}
+        else:
+            return {"type": "unknown", "data": f"Unsupported tool {tool_name}"}
+    except Exception as e:
+        return {"type": "error", "data": f"[{tool_name}] Error: {str(e)}"}
+
+async def parallel_executor(state: AgentState):
+    """Executes planned tools in parallel asynchronously."""
+    plan = state.get("plan", [])
+    ticker = state.get("ticker", "")
+    
+    if not plan or not ticker:
+        return {"evidence": []}
+        
+    loop = asyncio.get_event_loop()
+    
+    # Run all tools in parallel
+    tasks = [
+        loop.run_in_executor(None, tool_execution_wrapper, tool, ticker)
+        for tool in plan
+    ]
+    results = await asyncio.gather(*tasks)
+    
+    from schemas import EvidenceGraph
+    evidence_data = {"ticker": ticker}
+    
+    for res in results:
+        t = res["type"]
+        d = res["data"]
+        if t == "metadata" and isinstance(d, dict):
+            evidence_data["metadata"] = d
+        elif t == "financials" and isinstance(d, dict):
+            evidence_data["financials"] = d
+        elif t == "technicals" and isinstance(d, dict):
+            evidence_data["technicals"] = d
+        elif t == "quant" and isinstance(d, dict):
+            evidence_data["quant"] = d
+        elif t == "news" and isinstance(d, list):
+            evidence_data["news"] = d
+        elif t == "filings":
+            evidence_data["filings"] = str(d)
+        elif t == "screener":
+            evidence_data["screener"] = str(d)
+        elif t == "compare":
+            evidence_data["compare"] = str(d)
+        elif t == "backtest" and isinstance(d, dict):
+            evidence_data["backtest"] = d
+        elif t == "institutional_flow":
+            evidence_data["institutional_flow"] = str(d)
+            
+    # Validate entire graph through Pydantic
+    try:
+        graph = EvidenceGraph(**evidence_data)
+        evidence_str = graph.model_dump_json(indent=2)
+    except Exception as e:
+        # Fallback if strict validation fails
+        evidence_str = json.dumps(evidence_data, indent=2)
+        
+    return {"evidence": [evidence_str]}
+
+def debate_moderator_init(state: AgentState):
+    """Initializes the multi-round debate."""
+    return {"debate_round": 1, "debate_history": []}
+
+async def bull_analyst(state: AgentState):
+    """Bull Analyst generates or rebuts thesis based on debate history."""
+    evidence = state.get("evidence", [])
+    history = state.get("debate_history", [])
+    round_num = state.get("debate_round", 1)
+    
+    if not evidence:
+        return {"bull_thesis": ""}
+        
+    evidence_text = "\n\n".join(evidence)
+    history_text = "\n".join(history)
+    
+    prompt = f"You are a Bull Market Analyst. Based on this Evidence Graph:\n{evidence_text}\n\n"
+    if history:
+        prompt += f"Here is the debate history so far:\n{history_text}\n\nYour job is to REBUT the Bear's last points and strengthen your BULL thesis."
+    else:
+        prompt += "Write a strict BULL thesis (focus on strengths, growth, undervaluation)."
+        
+    res = await llm.ainvoke([HumanMessage(content=prompt)])
+    new_history = history + [f"Round {round_num} - Bull: {res.content}"]
+    return {"bull_thesis": res.content, "debate_history": new_history}
+
+async def bear_analyst(state: AgentState):
+    """Bear Analyst generates or rebuts thesis based on Bull's previous thesis."""
+    evidence = state.get("evidence", [])
+    history = state.get("debate_history", [])
+    round_num = state.get("debate_round", 1)
+    
+    if not evidence:
+        return {"bear_thesis": ""}
+        
+    evidence_text = "\n\n".join(evidence)
+    history_text = "\n".join(history)
+    
+    prompt = f"You are a Bear Market Analyst. Based on this Evidence Graph:\n{evidence_text}\n\n"
+    prompt += f"Here is the debate history so far (read the Bull's latest thesis):\n{history_text}\n\nYour job is to REBUT the Bull's points and strengthen your BEAR thesis."
+        
+    res = await llm.ainvoke([HumanMessage(content=prompt)])
+    new_history = history + [f"Round {round_num} - Bear: {res.content}"]
+    return {"bear_thesis": res.content, "debate_history": new_history}
+
+def debate_moderator_eval(state: AgentState):
+    """Evaluates if the debate should continue for another round."""
+    round_num = state.get("debate_round", 1)
+    return {"debate_round": round_num + 1}
+
+class VerdictSchema(BaseModel):
+    action: Literal["BUY", "SELL", "HOLD"] = Field(description="The final action to take.")
+    confidence: int = Field(description="Confidence score from 0 to 100.")
+    target_price: str = Field(description="The target price estimate (e.g. '₹1200' or 'N/A').")
+    rationale: str = Field(description="A brief 2-sentence rationale for the verdict.")
+
+def risk_manager(state: AgentState):
+    """The Risk Manager synthesizes the debate into a hard quantitative verdict."""
+    evidence = state.get("evidence", [])
+    if not evidence:
+        return {"verdict": {}}
+        
+    bull = state.get("bull_thesis", "")
+    bear = state.get("bear_thesis", "")
+    
+    prompt = f"""You are the Chief Risk Officer and Portfolio Manager.
+    Review the Bull and Bear theses and the evidence provided.
+    
+    BULL THESIS: {bull}
+    BEAR THESIS: {bear}
+    
+    Provide a final, definitive verdict on this stock. Calculate a confidence score based on the strength of the evidence.
+    """
+    structured_llm = llm.with_structured_output(VerdictSchema)
+    res = structured_llm.invoke(prompt)
+    
+    return {"verdict": res.model_dump()}
+
+def report_writer(state: AgentState, config: RunnableConfig):
+    """Synthesizes the evidence graph into a final Institutional Report with citations."""
+    messages = state["messages"]
+    evidence = state.get("evidence", [])
+    bull_thesis = state.get("bull_thesis", "")
+    bear_thesis = state.get("bear_thesis", "")
+    verdict = state.get("verdict", {})
+    
+    if not evidence:
+        # Fallback to direct conversational response
+        response = llm.invoke(messages, config=config)
+        return {"messages": [response]}
+        
+    evidence_text = "\\n\\n".join(evidence)
+    
+    verdict_text = f"Action: {verdict.get('action')}\\nConfidence: {verdict.get('confidence')}%\\nTarget Price: {verdict.get('target_price')}\\nRationale: {verdict.get('rationale')}"
+    
+    sys_prompt = f"""You are an Institutional Research Analyst. 
+You have been provided with the following Evidence Graph (executed deterministic tools):
+
+<EVIDENCE_GRAPH>
+{evidence_text}
+</EVIDENCE_GRAPH>
+
+<BULL_ANALYST_THESIS>
+{bull_thesis}
+</BULL_ANALYST_THESIS>
+
+<BEAR_ANALYST_THESIS>
+{bear_thesis}
+</BEAR_ANALYST_THESIS>
+
+<RISK_MANAGER_VERDICT>
+{verdict_text}
+</RISK_MANAGER_VERDICT>
+
+You MUST produce a final report formatted EXACTLY like an institutional note:
+- Bull Case (Synthesize the Bull Analyst Thesis)
+- Bear Case (Synthesize the Bear Analyst Thesis)
+- Risks & Catalysts
+- Moat & Management 
+- Valuation
+- Technical & Quant (Include Backtesting metrics if available)
+- Macro Environment
+- Final Verdict (Use the exact Risk Manager Verdict and Confidence)
+- Investment Durations (Provide short-term, medium-term, and long-term outlooks)
+
+CRITICAL RULE: EVERY single claim you make MUST include an inline citation to the exact source document provided in the Evidence Graph. 
+Format citations realistically, such as: [Annual Report 2025-26 p.14], [Q4 FY26 Earnings Call], [NSE Corporate Announcement 14 Jul 2026], [OpenBB Financials].
+DO NOT use generic tags like [Technicals] or [Metadata]. If a piece of information is not in the Evidence Graph, DO NOT mention it.
+"""
+    
+    # Add system message to the front
+    new_messages = [SystemMessage(content=sys_prompt)] + messages
+    
+    response = llm.invoke(new_messages, config=config)
+    return {"messages": [response]}
+
+# --- Define the graph ---
+workflow = StateGraph(AgentState)
+
+workflow.add_node("classify", intent_classifier)
+workflow.add_node("plan", research_planner)
+workflow.add_node("execute", parallel_executor)
+workflow.add_node("debate_moderator_init", debate_moderator_init)
+workflow.add_node("bull_analyst", bull_analyst)
+workflow.add_node("bear_analyst", bear_analyst)
+workflow.add_node("debate_moderator_eval", debate_moderator_eval)
+workflow.add_node("risk_manager", risk_manager)
+workflow.add_node("write", report_writer)
+
+def route_after_classify(state: AgentState):
+    if state.get("intent") == "follow_up":
+        return "write"
+    return "plan"
+
+def route_debate(state: AgentState):
+    if state.get("debate_round", 1) <= 2:
+        return "bull_analyst"
+    return "risk_manager"
+
+workflow.add_edge(START, "classify")
+workflow.add_conditional_edges("classify", route_after_classify)
+workflow.add_edge("plan", "execute")
+workflow.add_edge("execute", "debate_moderator_init")
+workflow.add_edge("debate_moderator_init", "bull_analyst")
+workflow.add_edge("bull_analyst", "bear_analyst")
+workflow.add_edge("bear_analyst", "debate_moderator_eval")
+workflow.add_conditional_edges("debate_moderator_eval", route_debate)
+workflow.add_edge("risk_manager", "write")
+workflow.add_edge("write", END)
+
+app = workflow.compile()
+</file>
+
+<file path="backend/celery_app.py">
+import os
+from celery import Celery
+
+# Use Redis as the broker and the backend for task results
+broker_url = os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/0")
+result_backend = os.getenv("CELERY_RESULT_BACKEND", "redis://localhost:6379/0")
+
+celery_app = Celery(
+    "financial_tasks",
+    broker=broker_url,
+    backend=result_backend,
+    include=["tasks"]
+)
+
+# Optional configuration, see the application user guide.
+celery_app.conf.update(
+    result_expires=3600,
+    timezone='Asia/Kolkata',
+)
+
+# Celery Beat schedule for Watch Mode
+celery_app.conf.beat_schedule = {
+    'monitor-watchlist-every-15-mins': {
+        'task': 'tasks.monitor_watchlist',
+        'schedule': 900.0, # 15 minutes
+    },
+    'nightly-database-update': {
+        'task': 'tasks.nightly_database_update',
+        'schedule': 86400.0, # Daily
+    }
+}
+
+if __name__ == '__main__':
+    celery_app.start()
+</file>
+
+<file path="backend/crawler.py">
+import yfinance as yf
+import requests
+import feedparser
+import urllib.parse
+from bs4 import BeautifulSoup
+from tools.document_intelligence import DocumentIntelligenceTool
+
+class FilingCrawler:
+    @staticmethod
+    def crawl_latest_news(ticker: str):
+        """
+        Crawls recent primary sources (Announcements, Transcripts) via Google News RSS,
+        extracts the full text, and ingests it into LlamaIndex.
+        """
+        ticker_sym = ticker.upper()
+        if ticker_sym.endswith(".NS") or ticker_sym.endswith(".BO"):
+            company_name = ticker_sym.split('.')[0]
+        else:
+            company_name = ticker_sym
+            ticker_sym += ".NS"
+            
+        try:
+            # Query for primary sources rather than generic news
+            query = f'"{company_name}" AND ("Earnings Call Transcript" OR "Annual Report" OR "Press Release" OR "NSE Announcement")'
+            encoded_query = urllib.parse.quote(query)
+            rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=en-IN&gl=IN&ceid=IN:en"
+            
+            feed = feedparser.parse(rss_url)
+            
+            if not feed.entries:
+                return "No primary sources found."
+                
+            ingested_count = 0
+            for item in feed.entries[:3]: # Limit to top 3 recent sources
+                link = item.link
+                title = item.title
+                
+                try:
+                    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+                    response = requests.get(link, headers=headers, timeout=10)
+                    if response.status_code == 200:
+                        soup = BeautifulSoup(response.content, 'html.parser')
+                        paragraphs = soup.find_all('p')
+                        text_content = "\n".join([p.get_text() for p in paragraphs])
+                        
+                        # Only ingest if we found substantial text
+                        if text_content.strip() and len(text_content) > 500:
+                            DocumentIntelligenceTool.ingest_document(text_content, ticker_sym, title)
+                            ingested_count += 1
+                except Exception as e:
+                    pass
+            return f"Successfully crawled and ingested {ingested_count} primary sources."
+        except Exception as e:
+            return f"Error crawling sources: {str(e)}"
+
+if __name__ == "__main__":
+    FilingCrawler.crawl_latest_news("RELIANCE.NS")
+</file>
+
+<file path="backend/init_db.py">
+import psycopg2
+from psycopg2.extensions import ISOLATION_LEVEL_AUTOCOMMIT
+
+DB_HOST = "localhost"
+DB_PORT = "5432"
+DB_USER = "ultimatedb_user"
+import os
+DB_PASS = os.getenv("DB_PASS", "mysecretpassword") # fallback for local dev if missing, but should be passed via env
+DB_NAME = "ultimatedb"
+
+def init_db():
+    print("Connecting to database...")
+    try:
+        conn = psycopg2.connect(
+            host=DB_HOST,
+            port=DB_PORT,
+            user=DB_USER,
+            password=DB_PASS,
+            database=DB_NAME
+        )
+        conn.set_isolation_level(ISOLATION_LEVEL_AUTOCOMMIT)
+        cur = conn.cursor()
+
+        # 1. Enable pgvector extension
+        print("Enabling pgvector extension...")
+        cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
+
+        # 2. Create tables
+        print("Creating tables...")
+
+        # Table for caching stock prices/fundamentals to avoid API rate limits
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS market_data_cache (
+                id SERIAL PRIMARY KEY,
+                ticker VARCHAR(50) NOT NULL,
+                data_type VARCHAR(50) NOT NULL, -- e.g., 'price', 'income_statement', 'dcf'
+                data JSONB NOT NULL,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE (ticker, data_type)
+            );
+        """)
+
+        # Note: We use ChromaDB (backend/memory/chroma_store.py) for the actual RAG vector store.
+        # This postgres database is used only for strictly structured financial data caches.
+
+        print("Database initialization complete.")
+        cur.close()
+        conn.close()
+
+    except Exception as e:
+        print(f"Error initializing database: {e}")
+
+if __name__ == "__main__":
+    init_db()
+</file>
+
+<file path="backend/main.py">
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import StreamingResponse
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from langchain_core.messages import HumanMessage
+import os
+import json
+import asyncio
+import requests
+import pandas as pd
+import yfinance as yf
+
+from agent import app as agent_workflow
+
+app = FastAPI(
+    title="Ultimate AI Financial Analyst API",
+    description="Backend for the AI financial research platform.",
+    version="1.0.0",
+)
+
+# Enable CORS for Next.js frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+class HealthResponse(BaseModel):
+    status: str
+    message: str
+
+class ChatRequest(BaseModel):
+    message: str
+
+@app.get("/api/health", response_model=HealthResponse)
+def health_check():
+    return {"status": "ok", "message": "Backend is running"}
+
+@app.post("/api/chat")
+async def chat_with_agent(request: ChatRequest):
+    if not os.environ.get("GOOGLE_API_KEY") and not os.environ.get("ANTHROPIC_API_KEY") and not os.environ.get("OPENAI_API_KEY"):
+        raise HTTPException(status_code=500, detail="LLM API Key not set in environment.")
+
+    async def event_stream():
+        initial_state = {"messages": [HumanMessage(content=request.message)]}
+        in_write_node = False
+
+        try:
+            # We use astream_events to get granular updates on what the agent is doing
+            async for event in agent_workflow.astream_events(initial_state, version="v1"):
+                kind = event["event"]
+                name = event.get("name", "")
+                
+                # Report node transitions
+                if kind == "on_chain_start":
+                    if name == "classify":
+                        print("🤖 [Agent] Analyzing intent and extracting parameters...")
+                        yield f"data: {json.dumps({'type': 'thinking', 'content': 'Analyzing intent and extracting parameters...'})}\n\n"
+                    elif name == "plan":
+                        print("🧠 [Planner] Deterministically planning required tools...")
+                        yield f"data: {json.dumps({'type': 'thinking', 'content': 'Deterministically planning required tools...'})}\n\n"
+                    elif name == "execute":
+                        print("⚡ [Executor] Executing research tools in parallel...")
+                        yield f"data: {json.dumps({'type': 'thinking', 'content': 'Executing research tools in parallel...'})}\n\n"
+                    elif name == "write":
+                        print("📝 [Writer] Synthesizing evidence and writing institutional report...")
+                        yield f"data: {json.dumps({'type': 'thinking', 'content': 'Synthesizing evidence and writing institutional report...'})}\n\n"
+                        in_write_node = True
+                        
+                elif kind == "on_chain_end":
+                    if name == "write":
+                        in_write_node = False
+                    elif name == "classify":
+                        output = event["data"].get("output", {})
+                        if isinstance(output, dict) and output.get("ticker"):
+                            print(f"🎯 [Ticker Extracted] {output['ticker']}")
+                            yield f"data: {json.dumps({'type': 'ticker', 'content': output['ticker']})}\n\n"
+                            
+                # Stream the final response chunks ONLY when in write node
+                elif kind == "on_chat_model_stream":
+                    if in_write_node:
+                        chunk = event["data"]["chunk"].content
+                        if isinstance(chunk, list):
+                            chunk_str = "".join([c.get("text", "") for c in chunk if isinstance(c, dict)])
+                            if chunk_str:
+                                print(chunk_str, end="", flush=True)
+                                yield f"data: {json.dumps({'type': 'message', 'content': chunk_str})}\n\n"
+                        elif chunk:
+                            print(chunk, end="", flush=True)
+                            yield f"data: {json.dumps({'type': 'message', 'content': chunk})}\n\n"
+            
+            # Send completion signal
+            print("\n✅ [Finished] Stream complete.")
+            yield f"data: {json.dumps({'type': 'done'})}\n\n"
+        except Exception as e:
+            print(f"\n❌ [Error] {str(e)}")
+            yield f"data: {json.dumps({'type': 'error', 'content': str(e)})}\n\n"
+
+    return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+@app.get("/api/search")
+def search_ticker(q: str):
+    try:
+        headers = {'User-Agent': 'Mozilla/5.0'}
+        res = requests.get(f'https://query2.finance.yahoo.com/v1/finance/search?q={q}&quotesCount=5&newsCount=0', headers=headers)
+        res.raise_for_status()
+        data = res.json()
+        results = []
+        for quote in data.get('quotes', []):
+            if quote.get('exchange') in ['NSE', 'BSE']:
+                results.append({
+                    "symbol": quote.get("symbol"),
+                    "name": quote.get("longname") or quote.get("shortname", quote.get("symbol"))
+                })
+        # If no Indian matches, just fallback to whatever came up
+        if not results:
+             for quote in data.get('quotes', []):
+                 if "symbol" in quote:
+                     results.append({
+                         "symbol": quote.get("symbol"),
+                         "name": quote.get("longname") or quote.get("shortname", quote.get("symbol"))
+                     })
+        return {"results": results}
+    except Exception as e:
+        return {"error": str(e), "results": []}
+
+@app.get("/api/quote")
+def get_quote(ticker: str):
+    try:
+        t = yf.Ticker(ticker)
+        info = t.info
+        return {
+            "marketCap": info.get("marketCap", "N/A"),
+            "peRatio": info.get("trailingPE", "N/A"),
+            "roe": info.get("returnOnEquity", "N/A"),
+            "fiftyTwoWeekHigh": info.get("fiftyTwoWeekHigh", "N/A")
+        }
+    except Exception as e:
+        return {"error": str(e)}
+
+@app.get("/api/chart")
+def get_chart(ticker: str, period: str = "1y"):
+    try:
+        t = yf.Ticker(ticker)
+        interval = "1d"
+        if period in ["1d", "5d"]:
+            interval = "5m"
+        elif period == "1mo":
+            interval = "1d"
+            
+        hist = t.history(period=period, interval=interval)
+        data = []
+        for index, row in hist.iterrows():
+            if pd.isna(row["Close"]): continue
+            data.append({
+                "time": int(index.timestamp()),
+                "open": float(row["Open"]),
+                "high": float(row["High"]),
+                "low": float(row["Low"]),
+                "close": float(row["Close"]),
+                "volume": float(row["Volume"])
+            })
+        return {"data": data}
+    except Exception as e:
+        return {"error": str(e)}
+</file>
+
+<file path="backend/requirements.txt">
+fastapi
+uvicorn
+langchain==0.2.14
+langchain-core==0.2.33
+langchain-community==0.2.12
+langgraph==0.2.3
+langchain-google-genai==1.0.8
+fastapi==0.112.0
+uvicorn==0.30.6
+pydantic==2.8.2
+python-dotenv==1.0.1
+pandas
+numpy
+yfinance
+openbb
+ta
+quantstats
+riskfolio-lib
+feedparser
+PyPortfolioOpt
+pandas_datareader
+beautifulsoup4
+requests
+llama-index
+</file>
+
+<file path="backend/schemas.py">
+from pydantic import BaseModel, Field
+from typing import List, Dict, Any, Optional
+
+class CompanyMetadata(BaseModel):
+    symbol: str = Field(default="Unknown")
+    sector: Optional[str] = Field(default="Unknown")
+    industry: Optional[str] = Field(default="Unknown")
+    longBusinessSummary: Optional[str] = Field(default="")
+    marketCap: Optional[float] = Field(default=0.0)
+
+class FinancialStatements(BaseModel):
+    income_statement: List[Dict[str, Any]] = Field(default_factory=list)
+    balance_sheet: List[Dict[str, Any]] = Field(default_factory=list)
+    cash_flow: List[Dict[str, Any]] = Field(default_factory=list)
+
+class TechnicalIndicators(BaseModel):
+    current_price: Optional[float] = Field(default=None)
+    rsi_14: Optional[float] = Field(default=None)
+    macd: Optional[float] = Field(default=None)
+    macd_signal: Optional[float] = Field(default=None)
+    sma_50: Optional[float] = Field(default=None)
+    sma_200: Optional[float] = Field(default=None)
+
+class QuantMetrics(BaseModel):
+    sharpe_ratio: Optional[float] = Field(default=None)
+    sortino_ratio: Optional[float] = Field(default=None)
+    max_drawdown: Optional[float] = Field(default=None)
+    volatility: Optional[float] = Field(default=None)
+    cagr: Optional[float] = Field(default=None)
+
+class SentimentScore(BaseModel):
+    polarity: float
+    label: str
+
+class SentimentAnalysis(BaseModel):
+    polarity: float
+    label: str
+
+class NewsItem(BaseModel):
+    title: str
+    published: str
+    source: str
+    sentiment: Optional[SentimentAnalysis] = None
+
+class EvidenceGraph(BaseModel):
+    ticker: str
+    metadata: Optional[CompanyMetadata] = None
+    financials: Optional[FinancialStatements] = None
+    technicals: Optional[TechnicalIndicators] = None
+    quant: Optional[QuantMetrics] = None
+    backtest: Optional[Dict[str, Any]] = None
+    news: List[NewsItem] = Field(default_factory=list)
+    institutional_flow: str = Field(default="")
+    filings: str = Field(default="")
+    screener: str = Field(default="")
+    compare: str = Field(default="")
+</file>
+
+<file path="backend/scratch_run_invoke.py">
+import asyncio
+from agent import app
+from langchain_core.messages import HumanMessage
+import sys
+import json
+
+def main():
+    print("Running query: 'should i buy persistent systems share'")
+    initial_state = {"messages": [HumanMessage(content="should i buy persistent systems share (PERSISTENT.NS)?")]}
+    
+    result = app.invoke(initial_state)
+    
+    final_message = result["messages"][-1].content
+    
+    print("\n--- FINAL OUTPUT ---\n")
+    print(final_message)
+    
+    tools_used = []
+    for msg in result["messages"]:
+        if msg.type == "tool_call" or getattr(msg, "tool_calls", None):
+            for call in msg.tool_calls:
+                tools_used.append(call["name"])
+    
+    print("\n--- TOOLS USED ---\n")
+    print(tools_used)
+
+if __name__ == "__main__":
+    main()
+</file>
+
+<file path="backend/scratch_run.py">
+import asyncio
+from agent import app
+from langchain_core.messages import HumanMessage
+import sys
+import json
+
+async def main():
+    print("Running query: 'should i buy persistent systems share'")
+    initial_state = {"messages": [HumanMessage(content="should i buy persistent systems share (PERSISTENT.NS)?")]}
+    
+    tools_used = []
+    final_message = ""
+    
+    async for event in app.astream_events(initial_state, version="v1"):
+        kind = event["event"]
+        if kind == "on_tool_start":
+            tools_used.append(event.get("name"))
+            print(f"-> TOOL CALLED: {event.get('name')}")
+        elif kind == "on_chat_model_stream":
+            chunk = event["data"]["chunk"].content
+            if chunk:
+                final_message += chunk
+                
+    print("\n--- FINAL OUTPUT ---\n")
+    print(final_message)
+    print("\n--- TOOLS USED ---\n")
+    print(tools_used)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</file>
+
+<file path="backend/tasks.py">
+from celery_app import celery_app
+from memory.chroma_store import vector_store
+import time
+import logging
+
+logger = logging.getLogger(__name__)
+
+@celery_app.task(name="tasks.crawl_historical_filings")
+def crawl_historical_filings(ticker: str):
+    """
+    Background task to crawl and index 10 years of historical filings 
+    for a given ticker symbol into ChromaDB.
+    """
+    logger.info(f"Starting historical data crawl for {ticker}...")
+    
+    # In a real implementation, this would use BeautifulSoup, Scrapy, 
+    # or the NSE/BSE API to download PDFs, OCR them, and index them.
+    # For now, we simulate the long-running data engineering process.
+    
+    time.sleep(5)  # Simulate network request
+    
+    # Dummy mock data to simulate an ingested 10-year annual report
+    documents = [
+        f"Annual Report 2023: {ticker} reported strong revenue growth of 15%.",
+        f"Annual Report 2022: {ticker} faced supply chain issues but maintained margins.",
+        f"Annual Report 2021: {ticker} launched new digital initiatives during the pandemic."
+    ]
+    ids = [f"{ticker}_ar_2023", f"{ticker}_ar_2022", f"{ticker}_ar_2021"]
+    metadatas = [
+        {"ticker": ticker, "year": 2023, "type": "annual_report"},
+        {"ticker": ticker, "year": 2022, "type": "annual_report"},
+        {"ticker": ticker, "year": 2021, "type": "annual_report"}
+    ]
+    
+    # Store into ChromaDB
+    collection = vector_store.get_filings_collection()
+    collection.add(
+        documents=documents,
+        metadatas=metadatas,
+        ids=ids
+    )
+    
+    from langchain_google_genai import ChatGoogleGenerativeAI
+    from pydantic import BaseModel, Field
+    
+    # 2. Entity Extraction for True Knowledge Graph (Phase 2)
+    logger.info(f"Extracting Knowledge Graph relationships for {ticker}...")
+    
+    class GraphRelationship(BaseModel):
+        owns: list[str] = Field(description="List of companies or subsidiaries owned by this entity", default_factory=list)
+        partner: list[str] = Field(description="List of companies this entity partners with", default_factory=list)
+        supplier: list[str] = Field(description="List of key suppliers", default_factory=list)
+        affected_by: list[str] = Field(description="List of macro factors affecting this stock (e.g. Oil prices, Interest Rates)", default_factory=list)
+        
+    llm = ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite", temperature=0)
+    structured_llm = llm.with_structured_output(GraphRelationship)
+    
+    # In a real app, this prompt is based on the massive scraped text.
+    extraction_prompt = f"Based on recent data, extract the entities that {ticker} owns, partners with, is a supplier to, or is affected by (macro factors)."
+    try:
+        graph_data = structured_llm.invoke(extraction_prompt)
+        
+        # Store graph relationships as a document in ChromaDB
+        graph_doc = f"Knowledge Graph for {ticker}:\n"
+        if graph_data.owns: graph_doc += f"- owns -> {', '.join(graph_data.owns)}\n"
+        if graph_data.partner: graph_doc += f"- partner -> {', '.join(graph_data.partner)}\n"
+        if graph_data.supplier: graph_doc += f"- supplier -> {', '.join(graph_data.supplier)}\n"
+        if graph_data.affected_by: graph_doc += f"- affected by -> {', '.join(graph_data.affected_by)}\n"
+        
+        reports_col = vector_store.get_reports_collection()
+        reports_col.add(
+            documents=[graph_doc],
+            metadatas=[{"ticker": ticker, "type": "knowledge_graph"}],
+            ids=[f"{ticker}_kg_latest"]
+        )
+        logger.info(f"Successfully mapped graph relationships for {ticker}.")
+    except Exception as e:
+        logger.error(f"Failed to extract graph for {ticker}: {e}")
+    
+    return f"Indexed documents and graph for {ticker}"
+@celery_app.task(name="tasks.nightly_database_update")
+def nightly_database_update():
+    """
+    Scheduled task that runs every night to update all Nifty50 stocks.
+    """
+    nifty_50 = ["RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "INFY.NS", "ICICIBANK.NS", "SBI.NS", "BHARTIARTL.NS", "ITC.NS", "LT.NS", "BAJFINANCE.NS"]
+    logger.info(f"Starting nightly database update for {len(nifty_50)} stocks...")
+    
+    # 1. Update RAG Filings
+    for ticker in nifty_50:
+        crawl_historical_filings.delay(ticker)
+        
+    # 2. Update DuckDB Fundamentals for Screener
+    update_duckdb_fundamentals.delay(nifty_50)
+    
+@celery_app.task(name="tasks.update_duckdb_fundamentals")
+def update_duckdb_fundamentals(tickers: list):
+    """Fetches key fundamentals and populates DuckDB for the screener."""
+    import duckdb
+    import os
+    import yfinance as yf
+    
+    db_path = os.path.join(os.path.dirname(__file__), 'data', 'cache.duckdb')
+    os.makedirs(os.path.dirname(db_path), exist_ok=True)
+    conn = duckdb.connect(db_path)
+    
+    conn.execute("""
+    CREATE TABLE IF NOT EXISTS fundamentals (
+        ticker VARCHAR PRIMARY KEY, 
+        roce DOUBLE, 
+        pe DOUBLE, 
+        debt_to_equity DOUBLE, 
+        market_cap DOUBLE,
+        revenue_growth DOUBLE,
+        price_change_52w DOUBLE
+    )
+    """)
+    
+    for t in tickers:
+        try:
+            info = yf.Ticker(t).info
+            roce = info.get('returnOnEquity', 0)
+            pe = info.get('trailingPE', 0)
+            debt_to_equity = info.get('debtToEquity', 0)
+            market_cap = info.get('marketCap', 0)
+            revenue_growth = info.get('revenueGrowth', 0)
+            price_change = info.get('52WeekChange', 0)
+            
+            # Upsert into DuckDB using DELETE then INSERT to avoid constraint errors
+            conn.execute("DELETE FROM fundamentals WHERE ticker = ?", (t,))
+            conn.execute("""
+                INSERT INTO fundamentals VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (t, roce, pe, debt_to_equity, market_cap, revenue_growth, price_change))
+            logger.info(f"Updated DuckDB fundamentals for {t}")
+        except Exception as e:
+            logger.error(f"Failed to update DuckDB for {t}: {e}")
+        
+@celery_app.task(name="tasks.monitor_watchlist")
+def monitor_watchlist():
+    """
+    Periodic task to monitor the user's watchlist for significant changes.
+    """
+    from memory.watchlist import get_watchlist, update_last_price
+    import yfinance as yf
+    
+    watchlist = get_watchlist()
+    logger.info(f"Running Watch Mode monitor for {len(watchlist)} stocks...")
+    
+    for ticker, last_price in watchlist:
+        try:
+            stock = yf.Ticker(ticker)
+            hist = stock.history(period="1d")
+            if hist.empty:
+                continue
+                
+            current_price = hist['Close'].iloc[-1]
+            
+            # If price drops by more than 5%, trigger AI re-analysis!
+            if last_price > 0 and current_price < (last_price * 0.95):
+                logger.warning(f"[WATCH MODE] Alert! {ticker} dropped >5%. Triggering AI re-evaluation.")
+                # Here we would normally dispatch an email/SMS or push notification
+                # and trigger a full `agent.py` run to recalculate the Bull/Bear thesis.
+            
+            update_last_price(ticker, current_price)
+            logger.info(f"[WATCH MODE] {ticker} checked. Current price: {current_price}")
+            
+        except Exception as e:
+            logger.error(f"[WATCH MODE] Failed to check {ticker}: {e}")
+            
+    return "Watchlist checked."
+</file>
+
+<file path="backend/test_tata.py">
+import asyncio
+from agent import app
+
+def test():
+    inputs = {"messages": [("user", "should i buy tata motors today")]}
+    print("Invoking agent...")
+    result = app.invoke(inputs)
+    print("Intent:", result.get("intent"))
+    print("Ticker:", result.get("ticker"))
+    print("Plan:", result.get("plan"))
+    print("Evidence blocks:", len(result.get("evidence", [])))
+    print("Final Message:\n")
+    print(result["messages"][-1].content)
+
+if __name__ == "__main__":
+    test()
+</file>
+
+<file path="frontend/.git/hooks/applypatch-msg.sample">
+#!/bin/sh
+#
+# An example hook script to check the commit log message taken by
+# applypatch from an e-mail message.
+#
+# The hook should exit with non-zero status after issuing an
+# appropriate message if it wants to stop the commit.  The hook is
+# allowed to edit the commit message file.
+#
+# To enable this hook, rename this file to "applypatch-msg".
+
+. git-sh-setup
+commitmsg="$(git rev-parse --git-path hooks/commit-msg)"
+test -x "$commitmsg" && exec "$commitmsg" ${1+"$@"}
+:
+</file>
+
+<file path="frontend/.git/hooks/commit-msg.sample">
+#!/bin/sh
+#
+# An example hook script to check the commit log message.
+# Called by "git commit" with one argument, the name of the file
+# that has the commit message.  The hook should exit with non-zero
+# status after issuing an appropriate message if it wants to stop the
+# commit.  The hook is allowed to edit the commit message file.
+#
+# To enable this hook, rename this file to "commit-msg".
+
+# Uncomment the below to add a Signed-off-by line to the message.
+# Doing this in a hook is a bad idea in general, but the prepare-commit-msg
+# hook is more suited to it.
+#
+# SOB=$(git var GIT_AUTHOR_IDENT | sed -n 's/^\(.*>\).*$/Signed-off-by: \1/p')
+# grep -qs "^$SOB" "$1" || echo "$SOB" >> "$1"
+
+# This example catches duplicate Signed-off-by lines and messages that
+# would confuse 'git am'.
+
+ret=0
+
+test "" = "$(grep '^Signed-off-by: ' "$1" |
+	 sort | uniq -c | sed -e '/^[ 	]*1[ 	]/d')" || {
+	echo >&2 Duplicate Signed-off-by lines.
+	ret=1
+}
+
+comment_re="$(
+	{
+		git config --get-regexp "^core\.comment(char|string)\$" ||
+			echo '#'
+	} | sed -n -e '
+		${
+			s/^[^ ]* //
+			s|[][*./\]|\\&|g
+			s/^auto$/[#;@!$%^&|:]/
+			p
+		}'
+)"
+scissors_line="^${comment_re} -\{8,\} >8 -\{8,\}\$"
+comment_line="^${comment_re}.*"
+blank_line='^[ 	]*$'
+# Disallow lines starting with "diff -" or "Index: " in the body of the
+# message. Stop looking if we see a scissors line.
+line="$(sed -n -e "
+	# Skip comments and blank lines at the start of the file.
+	/${scissors_line}/q
+	/${comment_line}/d
+	/${blank_line}/d
+	# The first paragraph will become the subject header so
+	# does not need to be checked.
+	: subject
+	n
+	/${scissors_line}/q
+	/${blank_line}/!b subject
+	# Check the body of the message for problematic
+	# prefixes.
+	: body
+	n
+	/${scissors_line}/q
+	/${comment_line}/b body
+	/^diff -/{p;q;}
+	/^Index: /{p;q;}
+	b body
+	" "$1")"
+if test -n "$line"
+then
+	echo >&2 "Message contains a diff that will confuse 'git am'."
+	echo >&2 "To fix this indent the diff."
+	ret=1
+fi
+
+exit $ret
+</file>
+
+<file path="frontend/.git/hooks/fsmonitor-watchman.sample">
+#!/usr/bin/perl
+
+use strict;
+use warnings;
+use IPC::Open2;
+
+# An example hook script to integrate Watchman
+# (https://facebook.github.io/watchman/) with git to speed up detecting
+# new and modified files.
+#
+# The hook is passed a version (currently 2) and last update token
+# formatted as a string and outputs to stdout a new update token and
+# all files that have been modified since the update token. Paths must
+# be relative to the root of the working tree and separated by a single NUL.
+#
+# To enable this hook, rename this file to "query-watchman" and set
+# 'git config core.fsmonitor .git/hooks/query-watchman'
+#
+my ($version, $last_update_token) = @ARGV;
+
+# Uncomment for debugging
+# print STDERR "$0 $version $last_update_token\n";
+
+# Check the hook interface version
+if ($version ne 2) {
+	die "Unsupported query-fsmonitor hook version '$version'.\n" .
+	    "Falling back to scanning...\n";
+}
+
+my $git_work_tree = get_working_dir();
+
+my $json_pkg;
+eval {
+	require JSON::XS;
+	$json_pkg = "JSON::XS";
+	1;
+} or do {
+	require JSON::PP;
+	$json_pkg = "JSON::PP";
+};
+
+launch_watchman();
+
+sub launch_watchman {
+	my $o = watchman_query();
+	if (is_work_tree_watched($o)) {
+		output_result($o->{clock}, @{$o->{files}});
+	}
+}
+
+sub output_result {
+	my ($clockid, @files) = @_;
+
+	# Uncomment for debugging watchman output
+	# open (my $fh, ">", ".git/watchman-output.out");
+	# binmode $fh, ":utf8";
+	# print $fh "$clockid\n@files\n";
+	# close $fh;
+
+	binmode STDOUT, ":utf8";
+	print $clockid;
+	print "\0";
+	local $, = "\0";
+	print @files;
+}
+
+sub watchman_clock {
+	my $response = qx/watchman clock "$git_work_tree"/;
+	die "Failed to get clock id on '$git_work_tree'.\n" .
+		"Falling back to scanning...\n" if $? != 0;
+
+	return $json_pkg->new->utf8->decode($response);
+}
+
+sub watchman_query {
+	my $pid = open2(\*CHLD_OUT, \*CHLD_IN, 'watchman -j --no-pretty')
+	or die "open2() failed: $!\n" .
+	"Falling back to scanning...\n";
+
+	# In the query expression below we're asking for names of files that
+	# changed since $last_update_token but not from the .git folder.
+	#
+	# To accomplish this, we're using the "since" generator to use the
+	# recency index to select candidate nodes and "fields" to limit the
+	# output to file names only. Then we're using the "expression" term to
+	# further constrain the results.
+	my $last_update_line = "";
+	if (substr($last_update_token, 0, 1) eq "c") {
+		$last_update_token = "\"$last_update_token\"";
+		$last_update_line = qq[\n"since": $last_update_token,];
+	}
+	my $query = <<"	END";
+		["query", "$git_work_tree", {$last_update_line
+			"fields": ["name"],
+			"expression": ["not", ["dirname", ".git"]]
+		}]
+	END
+
+	# Uncomment for debugging the watchman query
+	# open (my $fh, ">", ".git/watchman-query.json");
+	# print $fh $query;
+	# close $fh;
+
+	print CHLD_IN $query;
+	close CHLD_IN;
+	my $response = do {local $/; <CHLD_OUT>};
+
+	# Uncomment for debugging the watch response
+	# open ($fh, ">", ".git/watchman-response.json");
+	# print $fh $response;
+	# close $fh;
+
+	die "Watchman: command returned no output.\n" .
+	"Falling back to scanning...\n" if $response eq "";
+	die "Watchman: command returned invalid output: $response\n" .
+	"Falling back to scanning...\n" unless $response =~ /^\{/;
+
+	return $json_pkg->new->utf8->decode($response);
+}
+
+sub is_work_tree_watched {
+	my ($output) = @_;
+	my $error = $output->{error};
+	if ($error and $error =~ m/unable to resolve root .* directory (.*) is not watched/) {
+		my $response = qx/watchman watch "$git_work_tree"/;
+		die "Failed to make watchman watch '$git_work_tree'.\n" .
+		    "Falling back to scanning...\n" if $? != 0;
+		$output = $json_pkg->new->utf8->decode($response);
+		$error = $output->{error};
+		die "Watchman: $error.\n" .
+		"Falling back to scanning...\n" if $error;
+
+		# Uncomment for debugging watchman output
+		# open (my $fh, ">", ".git/watchman-output.out");
+		# close $fh;
+
+		# Watchman will always return all files on the first query so
+		# return the fast "everything is dirty" flag to git and do the
+		# Watchman query just to get it over with now so we won't pay
+		# the cost in git to look up each individual file.
+		my $o = watchman_clock();
+		$error = $o->{error};
+
+		die "Watchman: $error.\n" .
+		"Falling back to scanning...\n" if $error;
+
+		output_result($o->{clock}, ("/"));
+		return 0;
+	}
+
+	die "Watchman: $error.\n" .
+	"Falling back to scanning...\n" if $error;
+
+	return 1;
+}
+
+sub get_working_dir {
+	my $working_dir;
+	if ($^O =~ 'msys' || $^O =~ 'cygwin') {
+		$working_dir = Win32::GetCwd();
+		$working_dir =~ tr/\\/\//;
+	} else {
+		require Cwd;
+		$working_dir = Cwd::cwd();
+	}
+
+	return $working_dir;
+}
+</file>
+
+<file path="frontend/.git/hooks/post-update.sample">
+#!/bin/sh
+#
+# An example hook script to prepare a packed repository for use over
+# dumb transports.
+#
+# To enable this hook, rename this file to "post-update".
+
+exec git update-server-info
+</file>
+
+<file path="frontend/.git/hooks/pre-applypatch.sample">
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed
+# by applypatch from an e-mail message.
+#
+# The hook should exit with non-zero status after issuing an
+# appropriate message if it wants to stop the commit.
+#
+# To enable this hook, rename this file to "pre-applypatch".
+
+. git-sh-setup
+precommit="$(git rev-parse --git-path hooks/pre-commit)"
+test -x "$precommit" && exec "$precommit" ${1+"$@"}
+:
+</file>
+
+<file path="frontend/.git/hooks/pre-commit.sample">
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed.
+# Called by "git commit" with no arguments.  The hook should
+# exit with non-zero status after issuing an appropriate message if
+# it wants to stop the commit.
+#
+# To enable this hook, rename this file to "pre-commit".
+
+if git rev-parse --verify HEAD >/dev/null 2>&1
+then
+	against=HEAD
+else
+	# Initial commit: diff against an empty tree object
+	against=$(git hash-object -t tree /dev/null)
+fi
+
+# If you want to allow non-ASCII filenames set this variable to true.
+allownonascii=$(git config --type=bool hooks.allownonascii)
+
+# Redirect output to stderr.
+exec 1>&2
+
+# Cross platform projects tend to avoid non-ASCII filenames; prevent
+# them from being added to the repository. We exploit the fact that the
+# printable range starts at the space character and ends with tilde.
+if [ "$allownonascii" != "true" ] &&
+	# Note that the use of brackets around a tr range is ok here, (it's
+	# even required, for portability to Solaris 10's /usr/bin/tr), since
+	# the square bracket bytes happen to fall in the designated range.
+	test $(git diff-index --cached --name-only --diff-filter=A -z $against |
+	  LC_ALL=C tr -d '[ -~]\0' | wc -c) != 0
+then
+	cat <<\EOF
+Error: Attempt to add a non-ASCII file name.
+
+This can cause problems if you want to work with people on other platforms.
+
+To be portable it is advisable to rename the file.
+
+If you know what you are doing you can disable this check using:
+
+  git config hooks.allownonascii true
+EOF
+	exit 1
+fi
+
+# If there are whitespace errors, print the offending file names and fail.
+exec git diff-index --check --cached $against --
+</file>
+
+<file path="frontend/.git/hooks/pre-merge-commit.sample">
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed.
+# Called by "git merge" with no arguments.  The hook should
+# exit with non-zero status after issuing an appropriate message to
+# stderr if it wants to stop the merge commit.
+#
+# To enable this hook, rename this file to "pre-merge-commit".
+
+. git-sh-setup
+test -x "$GIT_DIR/hooks/pre-commit" &&
+        exec "$GIT_DIR/hooks/pre-commit"
+:
+</file>
+
+<file path="frontend/.git/hooks/pre-push.sample">
+#!/bin/sh
+
+# An example hook script to verify what is about to be pushed.  Called by "git
+# push" after it has checked the remote status, but before anything has been
+# pushed.  If this script exits with a non-zero status nothing will be pushed.
+#
+# This hook is called with the following parameters:
+#
+# $1 -- Name of the remote to which the push is being done
+# $2 -- URL to which the push is being done
+#
+# If pushing without using a named remote those arguments will be equal.
+#
+# Information about the commits which are being pushed is supplied as lines to
+# the standard input in the form:
+#
+#   <local ref> <local oid> <remote ref> <remote oid>
+#
+# This sample shows how to prevent push of commits where the log message starts
+# with "WIP" (work in progress).
+
+remote="$1"
+url="$2"
+
+zero=$(git hash-object --stdin </dev/null | tr '[0-9a-f]' '0')
+
+while read local_ref local_oid remote_ref remote_oid
+do
+	if test "$local_oid" = "$zero"
+	then
+		# Handle delete
+		:
+	else
+		if test "$remote_oid" = "$zero"
+		then
+			# New branch, examine all commits
+			range="$local_oid"
+		else
+			# Update to existing branch, examine new commits
+			range="$remote_oid..$local_oid"
+		fi
+
+		# Check for WIP commit
+		commit=$(git rev-list -n 1 --grep '^WIP' "$range")
+		if test -n "$commit"
+		then
+			echo >&2 "Found WIP commit in $local_ref, not pushing"
+			exit 1
+		fi
+	fi
+done
+
+exit 0
+</file>
+
+<file path="frontend/.git/hooks/pre-rebase.sample">
+#!/bin/sh
+#
+# Copyright (c) 2006, 2008 Junio C Hamano
+#
+# The "pre-rebase" hook is run just before "git rebase" starts doing
+# its job, and can prevent the command from running by exiting with
+# non-zero status.
+#
+# The hook is called with the following parameters:
+#
+# $1 -- the upstream the series was forked from.
+# $2 -- the branch being rebased (or empty when rebasing the current branch).
+#
+# This sample shows how to prevent topic branches that are already
+# merged to 'next' branch from getting rebased, because allowing it
+# would result in rebasing already published history.
+
+publish=next
+basebranch="$1"
+if test "$#" = 2
+then
+	topic="refs/heads/$2"
+else
+	topic=`git symbolic-ref HEAD` ||
+	exit 0 ;# we do not interrupt rebasing detached HEAD
+fi
+
+case "$topic" in
+refs/heads/??/*)
+	;;
+*)
+	exit 0 ;# we do not interrupt others.
+	;;
+esac
+
+# Now we are dealing with a topic branch being rebased
+# on top of master.  Is it OK to rebase it?
+
+# Does the topic really exist?
+git show-ref -q "$topic" || {
+	echo >&2 "No such branch $topic"
+	exit 1
+}
+
+# Is topic fully merged to master?
+not_in_master=`git rev-list --pretty=oneline ^master "$topic"`
+if test -z "$not_in_master"
+then
+	echo >&2 "$topic is fully merged to master; better remove it."
+	exit 1 ;# we could allow it, but there is no point.
+fi
+
+# Is topic ever merged to next?  If so you should not be rebasing it.
+only_next_1=`git rev-list ^master "^$topic" ${publish} | sort`
+only_next_2=`git rev-list ^master           ${publish} | sort`
+if test "$only_next_1" = "$only_next_2"
+then
+	not_in_topic=`git rev-list "^$topic" master`
+	if test -z "$not_in_topic"
+	then
+		echo >&2 "$topic is already up to date with master"
+		exit 1 ;# we could allow it, but there is no point.
+	else
+		exit 0
+	fi
+else
+	not_in_next=`git rev-list --pretty=oneline ^${publish} "$topic"`
+	/usr/bin/perl -e '
+		my $topic = $ARGV[0];
+		my $msg = "* $topic has commits already merged to public branch:\n";
+		my (%not_in_next) = map {
+			/^([0-9a-f]+) /;
+			($1 => 1);
+		} split(/\n/, $ARGV[1]);
+		for my $elem (map {
+				/^([0-9a-f]+) (.*)$/;
+				[$1 => $2];
+			} split(/\n/, $ARGV[2])) {
+			if (!exists $not_in_next{$elem->[0]}) {
+				if ($msg) {
+					print STDERR $msg;
+					undef $msg;
+				}
+				print STDERR " $elem->[1]\n";
+			}
+		}
+	' "$topic" "$not_in_next" "$not_in_master"
+	exit 1
+fi
+
+<<\DOC_END
+
+This sample hook safeguards topic branches that have been
+published from being rewound.
+
+The workflow assumed here is:
+
+ * Once a topic branch forks from "master", "master" is never
+   merged into it again (either directly or indirectly).
+
+ * Once a topic branch is fully cooked and merged into "master",
+   it is deleted.  If you need to build on top of it to correct
+   earlier mistakes, a new topic branch is created by forking at
+   the tip of the "master".  This is not strictly necessary, but
+   it makes it easier to keep your history simple.
+
+ * Whenever you need to test or publish your changes to topic
+   branches, merge them into "next" branch.
+
+The script, being an example, hardcodes the publish branch name
+to be "next", but it is trivial to make it configurable via
+$GIT_DIR/config mechanism.
+
+With this workflow, you would want to know:
+
+(1) ... if a topic branch has ever been merged to "next".  Young
+    topic branches can have stupid mistakes you would rather
+    clean up before publishing, and things that have not been
+    merged into other branches can be easily rebased without
+    affecting other people.  But once it is published, you would
+    not want to rewind it.
+
+(2) ... if a topic branch has been fully merged to "master".
+    Then you can delete it.  More importantly, you should not
+    build on top of it -- other people may already want to
+    change things related to the topic as patches against your
+    "master", so if you need further changes, it is better to
+    fork the topic (perhaps with the same name) afresh from the
+    tip of "master".
+
+Let's look at this example:
+
+		   o---o---o---o---o---o---o---o---o---o "next"
+		  /       /           /           /
+		 /   a---a---b A     /           /
+		/   /               /           /
+	       /   /   c---c---c---c B         /
+	      /   /   /             \         /
+	     /   /   /   b---b C     \       /
+	    /   /   /   /             \     /
+    ---o---o---o---o---o---o---o---o---o---o---o "master"
+
+
+A, B and C are topic branches.
+
+ * A has one fix since it was merged up to "next".
+
+ * B has finished.  It has been fully merged up to "master" and "next",
+   and is ready to be deleted.
+
+ * C has not merged to "next" at all.
+
+We would want to allow C to be rebased, refuse A, and encourage
+B to be deleted.
+
+To compute (1):
+
+	git rev-list ^master ^topic next
+	git rev-list ^master        next
+
+	if these match, topic has not merged in next at all.
+
+To compute (2):
+
+	git rev-list master..topic
+
+	if this is empty, it is fully merged to "master".
+
+DOC_END
+</file>
+
+<file path="frontend/.git/hooks/pre-receive.sample">
+#!/bin/sh
+#
+# An example hook script to make use of push options.
+# The example simply echoes all push options that start with 'echoback='
+# and rejects all pushes when the "reject" push option is used.
+#
+# To enable this hook, rename this file to "pre-receive".
+
+if test -n "$GIT_PUSH_OPTION_COUNT"
+then
+	i=0
+	while test "$i" -lt "$GIT_PUSH_OPTION_COUNT"
+	do
+		eval "value=\$GIT_PUSH_OPTION_$i"
+		case "$value" in
+		echoback=*)
+			echo "echo from the pre-receive-hook: ${value#*=}" >&2
+			;;
+		reject)
+			exit 1
+		esac
+		i=$((i + 1))
+	done
+fi
+</file>
+
+<file path="frontend/.git/hooks/prepare-commit-msg.sample">
+#!/bin/sh
+#
+# An example hook script to prepare the commit log message.
+# Called by "git commit" with the name of the file that has the
+# commit message, followed by the description of the commit
+# message's source.  The hook's purpose is to edit the commit
+# message file.  If the hook fails with a non-zero status,
+# the commit is aborted.
+#
+# To enable this hook, rename this file to "prepare-commit-msg".
+
+# This hook includes three examples. The first one removes the
+# "# Please enter the commit message..." help message.
+#
+# The second includes the output of "git diff --name-status -r"
+# into the message, just before the "git status" output.  It is
+# commented because it doesn't cope with --amend or with squashed
+# commits.
+#
+# The third example adds a Signed-off-by line to the message, that can
+# still be edited.  This is rarely a good idea.
+
+COMMIT_MSG_FILE=$1
+COMMIT_SOURCE=$2
+SHA1=$3
+
+/usr/bin/perl -i.bak -ne 'print unless(m/^. Please enter the commit message/..m/^#$/)' "$COMMIT_MSG_FILE"
+
+# case "$COMMIT_SOURCE,$SHA1" in
+#  ,|template,)
+#    /usr/bin/perl -i.bak -pe '
+#       print "\n" . `git diff --cached --name-status -r`
+# 	 if /^#/ && $first++ == 0' "$COMMIT_MSG_FILE" ;;
+#  *) ;;
+# esac
+
+# SOB=$(git var GIT_COMMITTER_IDENT | sed -n 's/^\(.*>\).*$/Signed-off-by: \1/p')
+# git interpret-trailers --in-place --trailer "$SOB" "$COMMIT_MSG_FILE"
+# if test -z "$COMMIT_SOURCE"
+# then
+#   /usr/bin/perl -i.bak -pe 'print "\n" if !$first_line++' "$COMMIT_MSG_FILE"
+# fi
+</file>
+
+<file path="frontend/.git/hooks/push-to-checkout.sample">
+#!/bin/sh
+
+# An example hook script to update a checked-out tree on a git push.
+#
+# This hook is invoked by git-receive-pack(1) when it reacts to git
+# push and updates reference(s) in its repository, and when the push
+# tries to update the branch that is currently checked out and the
+# receive.denyCurrentBranch configuration variable is set to
+# updateInstead.
+#
+# By default, such a push is refused if the working tree and the index
+# of the remote repository has any difference from the currently
+# checked out commit; when both the working tree and the index match
+# the current commit, they are updated to match the newly pushed tip
+# of the branch. This hook is to be used to override the default
+# behaviour; however the code below reimplements the default behaviour
+# as a starting point for convenient modification.
+#
+# The hook receives the commit with which the tip of the current
+# branch is going to be updated:
+commit=$1
+
+# It can exit with a non-zero status to refuse the push (when it does
+# so, it must not modify the index or the working tree).
+die () {
+	echo >&2 "$*"
+	exit 1
+}
+
+# Or it can make any necessary changes to the working tree and to the
+# index to bring them to the desired state when the tip of the current
+# branch is updated to the new commit, and exit with a zero status.
+#
+# For example, the hook can simply run git read-tree -u -m HEAD "$1"
+# in order to emulate git fetch that is run in the reverse direction
+# with git push, as the two-tree form of git read-tree -u -m is
+# essentially the same as git switch or git checkout that switches
+# branches while keeping the local changes in the working tree that do
+# not interfere with the difference between the branches.
+
+# The below is a more-or-less exact translation to shell of the C code
+# for the default behaviour for git's push-to-checkout hook defined in
+# the push_to_deploy() function in builtin/receive-pack.c.
+#
+# Note that the hook will be executed from the repository directory,
+# not from the working tree, so if you want to perform operations on
+# the working tree, you will have to adapt your code accordingly, e.g.
+# by adding "cd .." or using relative paths.
+
+if ! git update-index -q --ignore-submodules --refresh
+then
+	die "Up-to-date check failed"
+fi
+
+if ! git diff-files --quiet --ignore-submodules --
+then
+	die "Working directory has unstaged changes"
+fi
+
+# This is a rough translation of:
+#
+#   head_has_history() ? "HEAD" : EMPTY_TREE_SHA1_HEX
+if git cat-file -e HEAD 2>/dev/null
+then
+	head=HEAD
+else
+	head=$(git hash-object -t tree --stdin </dev/null)
+fi
+
+if ! git diff-index --quiet --cached --ignore-submodules $head --
+then
+	die "Working directory has staged changes"
+fi
+
+if ! git read-tree -u -m "$commit"
+then
+	die "Could not update working tree to new HEAD"
+fi
+</file>
+
+<file path="frontend/.git/hooks/sendemail-validate.sample">
+#!/bin/sh
+
+# An example hook script to validate a patch (and/or patch series) before
+# sending it via email.
+#
+# The hook should exit with non-zero status after issuing an appropriate
+# message if it wants to prevent the email(s) from being sent.
+#
+# To enable this hook, rename this file to "sendemail-validate".
+#
+# By default, it will only check that the patch(es) can be applied on top of
+# the default upstream branch without conflicts in a secondary worktree. After
+# validation (successful or not) of the last patch of a series, the worktree
+# will be deleted.
+#
+# The following config variables can be set to change the default remote and
+# remote ref that are used to apply the patches against:
+#
+#   sendemail.validateRemote (default: origin)
+#   sendemail.validateRemoteRef (default: HEAD)
+#
+# Replace the TODO placeholders with appropriate checks according to your
+# needs.
+
+validate_cover_letter () {
+	file="$1"
+	# TODO: Replace with appropriate checks (e.g. spell checking).
+	true
+}
+
+validate_patch () {
+	file="$1"
+	# Ensure that the patch applies without conflicts.
+	git am -3 "$file" || return
+	# TODO: Replace with appropriate checks for this patch
+	# (e.g. checkpatch.pl).
+	true
+}
+
+validate_series () {
+	# TODO: Replace with appropriate checks for the whole series
+	# (e.g. quick build, coding style checks, etc.).
+	true
+}
+
+# main -------------------------------------------------------------------------
+
+if test "$GIT_SENDEMAIL_FILE_COUNTER" = 1
+then
+	remote=$(git config --default origin --get sendemail.validateRemote) &&
+	ref=$(git config --default HEAD --get sendemail.validateRemoteRef) &&
+	worktree=$(mktemp --tmpdir -d sendemail-validate.XXXXXXX) &&
+	git worktree add -fd --checkout "$worktree" "refs/remotes/$remote/$ref" &&
+	git config --replace-all sendemail.validateWorktree "$worktree"
+else
+	worktree=$(git config --get sendemail.validateWorktree)
+fi || {
+	echo "sendemail-validate: error: failed to prepare worktree" >&2
+	exit 1
+}
+
+unset GIT_DIR GIT_WORK_TREE
+cd "$worktree" &&
+
+if grep -q "^diff --git " "$1"
+then
+	validate_patch "$1"
+else
+	validate_cover_letter "$1"
+fi &&
+
+if test "$GIT_SENDEMAIL_FILE_COUNTER" = "$GIT_SENDEMAIL_FILE_TOTAL"
+then
+	git config --unset-all sendemail.validateWorktree &&
+	trap 'git worktree remove -ff "$worktree"' EXIT &&
+	validate_series
+fi
+</file>
+
+<file path="frontend/.git/hooks/update.sample">
+#!/bin/sh
+#
+# An example hook script to block unannotated tags from entering.
+# Called by "git receive-pack" with arguments: refname sha1-old sha1-new
+#
+# To enable this hook, rename this file to "update".
+#
+# Config
+# ------
+# hooks.allowunannotated
+#   This boolean sets whether unannotated tags will be allowed into the
+#   repository.  By default they won't be.
+# hooks.allowdeletetag
+#   This boolean sets whether deleting tags will be allowed in the
+#   repository.  By default they won't be.
+# hooks.allowmodifytag
+#   This boolean sets whether a tag may be modified after creation. By default
+#   it won't be.
+# hooks.allowdeletebranch
+#   This boolean sets whether deleting branches will be allowed in the
+#   repository.  By default they won't be.
+# hooks.denycreatebranch
+#   This boolean sets whether remotely creating branches will be denied
+#   in the repository.  By default this is allowed.
+#
+
+# --- Command line
+refname="$1"
+oldrev="$2"
+newrev="$3"
+
+# --- Safety check
+if [ -z "$GIT_DIR" ]; then
+	echo "Don't run this script from the command line." >&2
+	echo " (if you want, you could supply GIT_DIR then run" >&2
+	echo "  $0 <ref> <oldrev> <newrev>)" >&2
+	exit 1
+fi
+
+if [ -z "$refname" -o -z "$oldrev" -o -z "$newrev" ]; then
+	echo "usage: $0 <ref> <oldrev> <newrev>" >&2
+	exit 1
+fi
+
+# --- Config
+allowunannotated=$(git config --type=bool hooks.allowunannotated)
+allowdeletebranch=$(git config --type=bool hooks.allowdeletebranch)
+denycreatebranch=$(git config --type=bool hooks.denycreatebranch)
+allowdeletetag=$(git config --type=bool hooks.allowdeletetag)
+allowmodifytag=$(git config --type=bool hooks.allowmodifytag)
+
+# check for no description
+projectdesc=$(sed -e '1q' "$GIT_DIR/description")
+case "$projectdesc" in
+"Unnamed repository"* | "")
+	echo "*** Project description file hasn't been set" >&2
+	exit 1
+	;;
+esac
+
+# --- Check types
+# if $newrev is 0000...0000, it's a commit to delete a ref.
+zero=$(git hash-object --stdin </dev/null | tr '[0-9a-f]' '0')
+if [ "$newrev" = "$zero" ]; then
+	newrev_type=delete
+else
+	newrev_type=$(git cat-file -t $newrev)
+fi
+
+case "$refname","$newrev_type" in
+	refs/tags/*,commit)
+		# un-annotated tag
+		short_refname=${refname##refs/tags/}
+		if [ "$allowunannotated" != "true" ]; then
+			echo "*** The un-annotated tag, $short_refname, is not allowed in this repository" >&2
+			echo "*** Use 'git tag [ -a | -s ]' for tags you want to propagate." >&2
+			exit 1
+		fi
+		;;
+	refs/tags/*,delete)
+		# delete tag
+		if [ "$allowdeletetag" != "true" ]; then
+			echo "*** Deleting a tag is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/tags/*,tag)
+		# annotated tag
+		if [ "$allowmodifytag" != "true" ] && git rev-parse $refname > /dev/null 2>&1
+		then
+			echo "*** Tag '$refname' already exists." >&2
+			echo "*** Modifying a tag is not allowed in this repository." >&2
+			exit 1
+		fi
+		;;
+	refs/heads/*,commit)
+		# branch
+		if [ "$oldrev" = "$zero" -a "$denycreatebranch" = "true" ]; then
+			echo "*** Creating a branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/heads/*,delete)
+		# delete branch
+		if [ "$allowdeletebranch" != "true" ]; then
+			echo "*** Deleting a branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/remotes/*,commit)
+		# tracking branch
+		;;
+	refs/remotes/*,delete)
+		# delete tracking branch
+		if [ "$allowdeletebranch" != "true" ]; then
+			echo "*** Deleting a tracking branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	*)
+		# Anything else (is there anything else?)
+		echo "*** Update hook: unknown type of update to ref $refname of type $newrev_type" >&2
+		exit 1
+		;;
+esac
+
+# --- Finished
+exit 0
+</file>
+
+<file path="frontend/.git/info/exclude">
+# git ls-files --others --exclude-from=.git/info/exclude
+# Lines that start with '#' are comments.
+# For a project mostly in C, the following would be a good set of
+# exclude patterns (uncomment them if you want to use them):
+# *.[oa]
+# *~
+</file>
+
+<file path="frontend/.git/logs/refs/heads/main">
+0000000000000000000000000000000000000000 27149680076a77295106ea63f957aaed1c4b1f01 Amanyd <amaninsane139@gmail.com> 1784033892 +0530	commit (initial): Initial commit from Create Next App
+</file>
+
+<file path="frontend/.git/logs/HEAD">
+0000000000000000000000000000000000000000 27149680076a77295106ea63f957aaed1c4b1f01 Amanyd <amaninsane139@gmail.com> 1784033892 +0530	commit (initial): Initial commit from Create Next App
+</file>
+
+<file path="frontend/.git/refs/heads/main">
+27149680076a77295106ea63f957aaed1c4b1f01
+</file>
+
+<file path="frontend/.git/COMMIT_EDITMSG">
+Initial commit from Create Next App
+</file>
+
+<file path="frontend/.git/config">
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+</file>
+
+<file path="frontend/.git/description">
+Unnamed repository; edit this file 'description' to name the repository.
+</file>
+
+<file path="frontend/.git/HEAD">
+ref: refs/heads/main
+</file>
+
+<file path="frontend/public/file.svg">
+<svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 13.5V5.41a1 1 0 0 0-.3-.7L9.8.29A1 1 0 0 0 9.08 0H1.5v13.5A2.5 2.5 0 0 0 4 16h8a2.5 2.5 0 0 0 2.5-2.5m-1.5 0v-7H8v-5H3v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1M9.5 5V2.12L12.38 5zM5.13 5h-.62v1.25h2.12V5zm-.62 3h7.12v1.25H4.5zm.62 3h-.62v1.25h7.12V11z" clip-rule="evenodd" fill="#666" fill-rule="evenodd"/></svg>
+</file>
+
+<file path="frontend/public/globe.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g clip-path="url(#a)"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.27 14.1a6.5 6.5 0 0 0 3.67-3.45q-1.24.21-2.7.34-.31 1.83-.97 3.1M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.48-1.52a7 7 0 0 1-.96 0H7.5a4 4 0 0 1-.84-1.32q-.38-.89-.63-2.08a40 40 0 0 0 3.92 0q-.25 1.2-.63 2.08a4 4 0 0 1-.84 1.31zm2.94-4.76q1.66-.15 2.95-.43a7 7 0 0 0 0-2.58q-1.3-.27-2.95-.43a18 18 0 0 1 0 3.44m-1.27-3.54a17 17 0 0 1 0 3.64 39 39 0 0 1-4.3 0 17 17 0 0 1 0-3.64 39 39 0 0 1 4.3 0m1.1-1.17q1.45.13 2.69.34a6.5 6.5 0 0 0-3.67-3.44q.65 1.26.98 3.1M8.48 1.5l.01.02q.41.37.84 1.31.38.89.63 2.08a40 40 0 0 0-3.92 0q.25-1.2.63-2.08a4 4 0 0 1 .85-1.32 7 7 0 0 1 .96 0m-2.75.4a6.5 6.5 0 0 0-3.67 3.44 29 29 0 0 1 2.7-.34q.31-1.83.97-3.1M4.58 6.28q-1.66.16-2.95.43a7 7 0 0 0 0 2.58q1.3.27 2.95.43a18 18 0 0 1 0-3.44m.17 4.71q-1.45-.12-2.69-.34a6.5 6.5 0 0 0 3.67 3.44q-.65-1.27-.98-3.1" fill="#666"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h16v16H0z"/></clipPath></defs></svg>
+</file>
+
+<file path="frontend/public/next.svg">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 394 80"><path fill="#000" d="M262 0h68.5v12.7h-27.2v66.6h-13.6V12.7H262V0ZM149 0v12.7H94v20.4h44.3v12.6H94v21h55v12.6H80.5V0h68.7zm34.3 0h-17.8l63.8 79.4h17.9l-32-39.7 32-39.6h-17.9l-23 28.6-23-28.6zm18.3 56.7-9-11-27.1 33.7h17.8l18.3-22.7z"/><path fill="#000" d="M81 79.3 17 0H0v79.3h13.6V17l50.2 62.3H81Zm252.6-.4c-1 0-1.8-.4-2.5-1s-1.1-1.6-1.1-2.6.3-1.8 1-2.5 1.6-1 2.6-1 1.8.3 2.5 1a3.4 3.4 0 0 1 .6 4.3 3.7 3.7 0 0 1-3 1.8zm23.2-33.5h6v23.3c0 2.1-.4 4-1.3 5.5a9.1 9.1 0 0 1-3.8 3.5c-1.6.8-3.5 1.3-5.7 1.3-2 0-3.7-.4-5.3-1s-2.8-1.8-3.7-3.2c-.9-1.3-1.4-3-1.4-5h6c.1.8.3 1.6.7 2.2s1 1.2 1.6 1.5c.7.4 1.5.5 2.4.5 1 0 1.8-.2 2.4-.6a4 4 0 0 0 1.6-1.8c.3-.8.5-1.8.5-3V45.5zm30.9 9.1a4.4 4.4 0 0 0-2-3.3 7.5 7.5 0 0 0-4.3-1.1c-1.3 0-2.4.2-3.3.5-.9.4-1.6 1-2 1.6a3.5 3.5 0 0 0-.3 4c.3.5.7.9 1.3 1.2l1.8 1 2 .5 3.2.8c1.3.3 2.5.7 3.7 1.2a13 13 0 0 1 3.2 1.8 8.1 8.1 0 0 1 3 6.5c0 2-.5 3.7-1.5 5.1a10 10 0 0 1-4.4 3.5c-1.8.8-4.1 1.2-6.8 1.2-2.6 0-4.9-.4-6.8-1.2-2-.8-3.4-2-4.5-3.5a10 10 0 0 1-1.7-5.6h6a5 5 0 0 0 3.5 4.6c1 .4 2.2.6 3.4.6 1.3 0 2.5-.2 3.5-.6 1-.4 1.8-1 2.4-1.7a4 4 0 0 0 .8-2.4c0-.9-.2-1.6-.7-2.2a11 11 0 0 0-2.1-1.4l-3.2-1-3.8-1c-2.8-.7-5-1.7-6.6-3.2a7.2 7.2 0 0 1-2.4-5.7 8 8 0 0 1 1.7-5 10 10 0 0 1 4.3-3.5c2-.8 4-1.2 6.4-1.2 2.3 0 4.4.4 6.2 1.2 1.8.8 3.2 2 4.3 3.4 1 1.4 1.5 3 1.5 5h-5.8z"/></svg>
+</file>
+
+<file path="frontend/public/vercel.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1155 1000"><path d="m577.3 0 577.4 1000H0z" fill="#fff"/></svg>
+</file>
+
+<file path="frontend/public/window.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 2.5h13v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM0 1h16v11.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 12.5zm3.75 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M7 4.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m1.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5" fill="#666"/></svg>
+</file>
+
+<file path="frontend/src/app/globals.css">
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+</file>
+
+<file path="frontend/src/app/layout.tsx">
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Create Next App",
+  description: "Generated by create next app",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">{children}</body>
+    </html>
+  );
+}
+</file>
+
+<file path="frontend/src/app/page.tsx">
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { Plus, Mic, AudioLines, Search, PenSquare, RefreshCw, ChevronDown, ChevronRight, CheckCircle2, Sparkles, ArrowUp, Activity, X } from "lucide-react";
+import TradingViewChart from "./TradingViewChart";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
+export default function Home() {
+  // App State
+  const [selectedTicker, setSelectedTicker] = useState<{symbol: string, name: string} | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [searchResults, setSearchResults] = useState<{symbol: string, name: string}[]>([]);
+  const [quoteData, setQuoteData] = useState<any>(null);
+  const [isChatOpen, setIsChatOpen] = useState(false);
+
+  // Chat State
+  const [input, setInput] = useState("");
+  const [messages, setMessages] = useState<{role: string, content: string, thinking?: string[], ticker?: string}[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [isThinkingExpanded, setIsThinkingExpanded] = useState(true);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Fetch search results when query changes
+  useEffect(() => {
+    if (searchQuery.trim().length < 2) {
+      setSearchResults([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`http://127.0.0.1:8000/api/search?q=${searchQuery}`);
+        const data = await res.json();
+        if (data.results) {
+          setSearchResults(data.results);
+        }
+      } catch (e) {
+        console.error("Search error:", e);
+      }
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const messagesLength = messages.length;
+  useEffect(() => {
+    scrollToBottom();
+  }, [messagesLength, isChatOpen]);
+
+  const handleStockSelect = async (stock: {symbol: string, name: string}) => {
+    setSelectedTicker(stock);
+    setSearchQuery("");
+    setIsSearchFocused(false);
+    setQuoteData(null);
+    try {
+        const res = await fetch(`http://127.0.0.1:8000/api/quote?ticker=${stock.symbol}`);
+        const data = await res.json();
+        if (!data.error) setQuoteData(data);
+    } catch (e) {
+        console.error("Quote error:", e);
+    }
+  };
+
+  const handleAnalyze = () => {
+    setIsChatOpen(true);
+    sendMessage(`Generate a full institutional report for ${selectedTicker?.symbol}`);
+  };
+
+  const sendMessage = async (overrideInput?: string) => {
+    const text = overrideInput || input;
+    if (!text.trim()) return;
+    
+    const userMsg = { role: "user", content: text };
+    setMessages((prev) => [...prev, userMsg, { role: "agent", content: "", thinking: [] }]);
+    setInput("");
+    setLoading(true);
+    setIsThinkingExpanded(true);
+
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text })
+      });
+      
+      if (!response.body) throw new Error("No response body");
+      
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+      let buffer = "";
+      
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) {
+            if (buffer.trim()) {
+                const lines = buffer.split('\n');
+                for (const line of lines) {
+                    if (line.startsWith('data: ')) {
+                        const dataStr = line.replace('data: ', '');
+                        if (!dataStr.trim()) continue;
+                        try { 
+                           const data = JSON.parse(dataStr);
+                           if (data.type === 'message') {
+                             setMessages(prev => {
+                               const newMsgs = [...prev];
+                               const lastMsg = { ...newMsgs[newMsgs.length - 1] };
+                               if (lastMsg.role === 'agent') {
+                                  lastMsg.content += data.content;
+                                  newMsgs[newMsgs.length - 1] = lastMsg;
+                               }
+                               return newMsgs;
+                             });
+                           } else if (data.type === 'done') {
+                             setLoading(false);
+                           }
+                        } catch(e) {}
+                    }
+                }
+            }
+            break;
+        }
+        
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || "";
+        
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            const dataStr = line.replace('data: ', '');
+            if (!dataStr.trim()) continue;
+            
+            try {
+              const data = JSON.parse(dataStr);
+              if (data.type === 'thinking') {
+                setMessages(prev => {
+                  const newMsgs = [...prev];
+                  const lastMsg = newMsgs[newMsgs.length - 1];
+                  if (lastMsg.role === 'agent') {
+                     lastMsg.thinking = [...(lastMsg.thinking || []), data.content];
+                  }
+                  return newMsgs;
+                });
+              } else if (data.type === 'ticker') {
+                setMessages(prev => {
+                  const newMsgs = [...prev];
+                  const lastMsg = { ...newMsgs[newMsgs.length - 1] };
+                  if (lastMsg.role === 'agent') {
+                     lastMsg.ticker = data.content;
+                     newMsgs[newMsgs.length - 1] = lastMsg;
+                  }
+                  return newMsgs;
+                });
+              } else if (data.type === 'message') {
+                setMessages(prev => {
+                  const newMsgs = [...prev];
+                  const lastMsg = { ...newMsgs[newMsgs.length - 1] };
+                  if (lastMsg.role === 'agent') {
+                     lastMsg.content += data.content;
+                     newMsgs[newMsgs.length - 1] = lastMsg;
+                  }
+                  return newMsgs;
+                });
+                setIsThinkingExpanded(false);
+              } else if (data.type === 'done') {
+                setLoading(false);
+              }
+            } catch (e) {
+              console.error("Parse error on chunk:", dataStr, e);
+            }
+          }
+        }
+      }
+    } catch (error) {
+      setMessages((prev) => {
+        const newMsgs = [...prev];
+        newMsgs[newMsgs.length - 1].content = "Error communicating with the backend.";
+        return newMsgs;
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex h-screen bg-[#050505] text-[#ececec] font-sans overflow-hidden">
+      {/* Sidebar (App Nav) */}
+      <div className="w-[60px] bg-[#000000] flex flex-col items-center py-4 justify-between h-full border-r border-[#1e1e1e] z-50">
+         <div className="space-y-6">
+             <div onClick={() => setSelectedTicker(null)} className="p-2 hover:bg-[#1e1e1e] rounded-lg cursor-pointer transition-colors text-emerald-500">
+                <Activity size={24} />
+             </div>
+             <div className="p-2 hover:bg-[#1e1e1e] rounded-lg cursor-pointer transition-colors text-[#888888]">
+                <Search size={20} />
+             </div>
+             <div className="p-2 hover:bg-[#1e1e1e] rounded-lg cursor-pointer transition-colors text-[#888888]">
+                <RefreshCw size={20} />
+             </div>
+         </div>
+         <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-[11px] text-emerald-500 font-bold border border-emerald-500/30">
+            AY
+         </div>
+      </div>
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col relative h-full min-w-0">
+        
+        {/* Top Navbar */}
+        <div className="h-14 flex items-center justify-between px-6 border-b border-[#1e1e1e] bg-[#050505] shrink-0">
+          <div className="flex items-center space-x-2">
+            <span className="font-semibold text-lg tracking-tight">Antigravity Terminal</span>
+            <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Pro</span>
+          </div>
+          
+          {selectedTicker && (
+            <div className="flex items-center space-x-4">
+              <div className="relative">
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#666]" />
+                <input
+                  type="text"
+                  placeholder="Search another ticker..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onFocus={() => setIsSearchFocused(true)}
+                  onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+                  className="w-64 bg-[#111] border border-[#333] rounded-full pl-9 pr-4 py-1.5 text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+                />
+                
+                {isSearchFocused && searchResults.length > 0 && (
+                  <div className="absolute top-full mt-2 w-full bg-[#111] border border-[#333] rounded-lg shadow-2xl overflow-hidden z-50">
+                    {searchResults.map((stock) => (
+                      <div 
+                        key={stock.symbol}
+                        onMouseDown={() => handleStockSelect(stock)}
+                        className="px-4 py-2.5 hover:bg-[#1e1e1e] cursor-pointer flex justify-between items-center"
+                      >
+                        <span className="font-medium">{stock.symbol}</span>
+                        <span className="text-xs text-[#888]">{stock.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+              
+              {!isChatOpen && (
+                <button 
+                  onClick={handleAnalyze}
+                  className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-black px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors"
+                >
+                  <Sparkles size={16} />
+                  Analyze
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Content Body */}
+        <div className="flex-1 overflow-hidden relative">
+          {!selectedTicker ? (
+             <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#0a0a0a] to-[#000000]">
+                 <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-8 border border-emerald-500/20">
+                     <Activity size={32} className="text-emerald-500" />
+                 </div>
+                 <h1 className="text-4xl font-medium mb-2 tracking-tight text-white">Find a Company</h1>
+                 <p className="text-[#888] mb-8">Access institutional-grade insights instantly.</p>
+                 
+                 <div className="w-full max-w-2xl relative">
+                    <div className="bg-[#111] border border-[#333] rounded-2xl p-2 flex items-center shadow-2xl focus-within:border-emerald-500 transition-colors">
+                        <Search className="ml-3 text-[#666]" size={24} />
+                        <input
+                          type="text"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          onFocus={() => setIsSearchFocused(true)}
+                          onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+                          placeholder="Search for a ticker (e.g., RELIANCE.NS, TCS.NS)"
+                          className="flex-1 bg-transparent border-none outline-none text-lg text-white placeholder-[#555] px-4 py-3"
+                        />
+                    </div>
+                    
+                    {isSearchFocused && (searchQuery.length >= 2) && (
+                      <div className="absolute top-full mt-2 w-full bg-[#111] border border-[#333] rounded-xl shadow-2xl overflow-hidden z-50 py-2">
+                        {searchResults.length === 0 ? (
+                          <div className="px-6 py-4 text-[#888]">No companies found.</div>
+                        ) : (
+                          searchResults.map((stock) => (
+                            <div 
+                              key={stock.symbol}
+                              onMouseDown={() => handleStockSelect(stock)}
+                              className="px-6 py-3 hover:bg-[#1e1e1e] cursor-pointer flex justify-between items-center transition-colors"
+                            >
+                              <div className="flex flex-col">
+                                <span className="font-semibold text-white">{stock.symbol}</span>
+                                <span className="text-xs text-[#888]">{stock.name}</span>
+                              </div>
+                              <ArrowUp size={16} className="text-[#444] rotate-45" />
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    )}
+                 </div>
+                 
+                 <div className="flex gap-4 mt-8 flex-wrap justify-center max-w-2xl">
+                    {[
+                      { symbol: "RELIANCE.NS", name: "Reliance" }, 
+                      { symbol: "HDFCBANK.NS", name: "HDFC" }, 
+                      { symbol: "TCS.NS", name: "TCS" }
+                    ].map(stock => (
+                      <button 
+                        key={stock.symbol} 
+                        onClick={() => handleStockSelect(stock)}
+                        className="px-4 py-1.5 rounded-full border border-[#333] bg-[#111] hover:bg-[#222] text-sm text-[#aaa] transition-colors"
+                      >
+                        {stock.symbol}
+                      </button>
+                    ))}
+                 </div>
+             </div>
+          ) : (
+             <div className="w-full h-full p-6 flex flex-col gap-6 overflow-y-auto">
+                <div className="flex items-start justify-between">
+                   <div>
+                     <h2 className="text-3xl font-bold text-white tracking-tight">{selectedTicker.symbol}</h2>
+                     <p className="text-[#888] text-lg">{selectedTicker.name}</p>
+                   </div>
+                   {isChatOpen && (
+                     <button 
+                       onClick={() => setIsChatOpen(false)}
+                       className="p-2 bg-[#111] border border-[#333] hover:bg-[#222] rounded-lg transition-colors flex items-center gap-2 text-sm"
+                     >
+                       <X size={16} /> Close Analysis
+                     </button>
+                   )}
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                   <div className="bg-[#111] border border-[#222] p-4 rounded-xl">
+                      <div className="text-xs text-[#666] uppercase font-bold tracking-wider mb-1">Market Cap</div>
+                      <div className="text-xl font-medium">{quoteData?.marketCap ? `₹${(quoteData.marketCap/10000000).toFixed(2)} Cr` : '---'}</div>
+                   </div>
+                   <div className="bg-[#111] border border-[#222] p-4 rounded-xl">
+                      <div className="text-xs text-[#666] uppercase font-bold tracking-wider mb-1">P/E Ratio</div>
+                      <div className="text-xl font-medium">{quoteData?.peRatio ? quoteData.peRatio.toFixed(2) : '---'}</div>
+                   </div>
+                   <div className="bg-[#111] border border-[#222] p-4 rounded-xl">
+                      <div className="text-xs text-[#666] uppercase font-bold tracking-wider mb-1">ROE</div>
+                      <div className="text-xl font-medium">{quoteData?.roe ? `${(quoteData.roe * 100).toFixed(2)}%` : '---'}</div>
+                   </div>
+                   <div className="bg-[#111] border border-[#222] p-4 rounded-xl">
+                      <div className="text-xs text-[#666] uppercase font-bold tracking-wider mb-1">52W High</div>
+                      <div className="text-xl font-medium">{quoteData?.fiftyTwoWeekHigh ? `₹${quoteData.fiftyTwoWeekHigh.toFixed(2)}` : '---'}</div>
+                   </div>
+                </div>
+                
+                <div className="w-full h-[500px] bg-[#111] border border-[#222] rounded-xl overflow-hidden shadow-lg relative">
+                   {/* TradingView Widget needs to take full space */}
+                   <TradingViewChart ticker={selectedTicker.symbol} />
+                </div>
+             </div>
+          )}
+        </div>
+      </div>
+
+      {/* Chat Sidebar (Right Sliding Panel) */}
+      {isChatOpen && (
+        <div className="w-[450px] shrink-0 border-l border-[#1e1e1e] bg-[#0a0a0a] flex flex-col shadow-2xl relative z-40">
+           
+           <div className="h-14 flex items-center justify-between px-5 border-b border-[#1e1e1e] bg-[#0a0a0a] shrink-0">
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded bg-emerald-500/20 flex items-center justify-center">
+                  <Sparkles size={14} className="text-emerald-500" />
+                </div>
+                <span className="font-semibold text-sm">AI Analyst</span>
+              </div>
+              <div className="flex gap-2">
+                 <button onClick={() => setMessages([])} className="p-1.5 hover:bg-[#1e1e1e] rounded text-[#888] hover:text-white transition-colors" title="Clear Chat">
+                   <RefreshCw size={16} />
+                 </button>
+                 <button onClick={() => setIsChatOpen(false)} className="p-1.5 hover:bg-[#1e1e1e] rounded text-[#888] hover:text-white transition-colors">
+                   <ChevronRight size={18} />
+                 </button>
+              </div>
+           </div>
+
+           <div className="flex-1 overflow-y-auto px-4 py-6 scroll-smooth">
+             {messages.length === 0 ? (
+               <div className="text-center text-[#666] mt-10 text-sm">
+                  Starting analysis...
+               </div>
+             ) : (
+               <div className="space-y-6">
+                 {messages.map((msg, idx) => (
+                   <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                     {msg.role === 'user' ? (
+                         <div className="max-w-[85%] rounded-2xl rounded-tr-sm px-4 py-2.5 bg-emerald-500 text-black">
+                             <div className="whitespace-pre-wrap text-[14px] font-medium">{msg.content}</div>
+                         </div>
+                     ) : (
+                         <div className="max-w-[100%] flex flex-col gap-2 w-full">
+                             {/* Thinking Mode UI */}
+                             {msg.thinking && msg.thinking.length > 0 && (
+                               <div className="mb-2 bg-[#111] border border-[#222] rounded-xl p-3">
+                                 <button 
+                                   onClick={() => setIsThinkingExpanded(!isThinkingExpanded)}
+                                   className="flex items-center justify-between w-full text-xs text-[#888] hover:text-[#ececec] transition-colors font-medium tracking-wide uppercase"
+                                 >
+                                   <div className="flex items-center gap-2">
+                                      <Sparkles size={12} className="text-emerald-500" />
+                                      Reasoning Process
+                                   </div>
+                                   {isThinkingExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                                 </button>
+                                 
+                                 {isThinkingExpanded && (
+                                   <div className="mt-3 space-y-2 text-xs text-[#888]">
+                                     {msg.thinking.map((step, sIdx) => (
+                                       <div key={sIdx} className="flex items-start gap-2">
+                                         <CheckCircle2 size={12} className="mt-[3px] text-emerald-500 shrink-0" />
+                                         <span className="leading-relaxed">{step}</span>
+                                       </div>
+                                     ))}
+                                     {loading && idx === messages.length - 1 && (
+                                       <div className="flex items-center gap-2 text-emerald-500 mt-2">
+                                         <RefreshCw size={12} className="animate-spin" />
+                                         <span>Analyzing data...</span>
+                                       </div>
+                                     )}
+                                   </div>
+                                 )}
+                               </div>
+                             )}
+
+                             {/* Final Content */}
+                             {msg.content && (
+                               <div className="whitespace-pre-wrap leading-relaxed text-[14px] prose prose-invert prose-sm max-w-none prose-p:leading-relaxed prose-pre:bg-[#111] prose-pre:border prose-pre:border-[#222]">
+                                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                   {msg.content}
+                                 </ReactMarkdown>
+                               </div>
+                             )}
+                         </div>
+                     )}
+                   </div>
+                 ))}
+                 <div ref={messagesEndRef} />
+               </div>
+             )}
+           </div>
+
+           {/* Sidebar Chat Input */}
+           <div className="p-4 border-t border-[#1e1e1e] bg-[#050505]">
+             <div className="bg-[#111] border border-[#333] rounded-xl p-[4px] pl-3 flex items-end shadow-inner focus-within:border-emerald-500 transition-colors">
+                 <textarea
+                   value={input}
+                   onChange={(e) => setInput(e.target.value)}
+                   onKeyDown={(e) => {
+                     if(e.key === 'Enter' && !e.shiftKey) {
+                       e.preventDefault();
+                       sendMessage();
+                     }
+                   }}
+                   placeholder="Ask a follow-up..."
+                   className="flex-1 bg-transparent border-none outline-none text-[14px] text-white placeholder-[#666] max-h-32 min-h-[36px] py-2 resize-none"
+                   rows={1}
+                 />
+                 <div className="p-1 shrink-0">
+                   <button 
+                     onClick={() => sendMessage()}
+                     disabled={!input.trim()}
+                     className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${input.trim() ? 'bg-emerald-500 text-black hover:bg-emerald-600' : 'bg-[#222] text-[#666]'}`}
+                   >
+                       <ArrowUp size={16} />
+                   </button>
+                 </div>
+             </div>
+           </div>
+        </div>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="frontend/src/app/TradingViewChart.tsx">
+import React, { useEffect, useRef, useState } from 'react';
+import { createChart, ColorType, CandlestickSeries } from 'lightweight-charts';
+
+interface TradingViewChartProps {
+  ticker: string;
+}
+
+const TIMEFRAMES = [
+  { label: '1D', value: '1d' },
+  { label: '1W', value: '5d' },
+  { label: '1M', value: '1mo' },
+  { label: 'YTD', value: 'ytd' },
+  { label: '1Y', value: '1y' },
+  { label: '5Y', value: '5y' },
+  { label: 'MAX', value: 'max' },
+];
+
+export default function TradingViewChart({ ticker }: TradingViewChartProps) {
+  const chartContainerRef = useRef<HTMLDivElement>(null);
+  const [period, setPeriod] = useState('1y');
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!chartContainerRef.current) return;
+    
+    // Create the chart instance
+    const chart = createChart(chartContainerRef.current, {
+      layout: {
+        background: { type: ColorType.Solid, color: 'transparent' },
+        textColor: '#b4b4b4',
+      },
+      grid: {
+        vertLines: { color: 'rgba(51, 51, 51, 0.5)' },
+        horzLines: { color: 'rgba(51, 51, 51, 0.5)' },
+      },
+      width: chartContainerRef.current.clientWidth,
+      height: chartContainerRef.current.clientHeight || 400,
+      timeScale: {
+        timeVisible: true,
+        secondsVisible: false,
+      },
+    });
+
+    const candlestickSeries = chart.addSeries(CandlestickSeries, {
+      upColor: '#10b981', // emerald-500
+      downColor: '#ef4444', // red-500
+      borderVisible: false,
+      wickUpColor: '#10b981',
+      wickDownColor: '#ef4444',
+    });
+
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const res = await fetch(`http://127.0.0.1:8000/api/chart?ticker=${ticker}&period=${period}`);
+        const data = await res.json();
+        
+        if (data.data && data.data.length > 0) {
+            // lightweight-charts needs time to be either a string (yyyy-mm-dd) or a unix timestamp
+            const formattedData = data.data.map((d: any) => ({
+                ...d,
+                // Make sure time is a unix timestamp (in seconds) if from our backend
+                time: typeof d.time === 'number' ? d.time : new Date(d.time).getTime() / 1000
+            }));
+            
+            // Sort by time just in case
+            formattedData.sort((a: any, b: any) => a.time - b.time);
+            
+            candlestickSeries.setData(formattedData);
+            chart.timeScale().fitContent();
+        } else {
+            // Handle empty data
+            candlestickSeries.setData([]);
+        }
+      } catch (err) {
+        console.error("Failed to fetch chart data:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchData();
+
+    const handleResize = () => {
+      if (chartContainerRef.current) {
+        chart.applyOptions({ 
+          width: chartContainerRef.current.clientWidth,
+          height: chartContainerRef.current.clientHeight
+        });
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      chart.remove();
+    };
+  }, [ticker, period]);
+
+  return (
+    <div className="w-full h-full p-4 bg-[#111] flex flex-col">
+        <div className="flex items-center justify-between mb-4">
+            <div className="text-sm text-[#ececec] font-semibold">{ticker} - Live Chart</div>
+            <div className="flex gap-2">
+                {TIMEFRAMES.map((tf) => (
+                    <button
+                        key={tf.value}
+                        onClick={() => setPeriod(tf.value)}
+                        className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${period === tf.value ? 'bg-[#333] text-white' : 'bg-[#1a1a1a] text-[#888] hover:bg-[#222]'}`}
+                    >
+                        {tf.label}
+                    </button>
+                ))}
+            </div>
+        </div>
+        <div className="relative flex-1">
+            {loading && (
+                <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#111]/80 text-[#888] text-sm">
+                    Loading chart data...
+                </div>
+            )}
+            <div ref={chartContainerRef} className="w-full h-full absolute inset-0" />
+        </div>
+    </div>
+  );
+}
+</file>
+
+<file path="frontend/src/components/Chart.tsx">
+"use client";
+
+import React, { useEffect, useRef } from 'react';
+import { createChart, ColorType, IChartApi } from 'lightweight-charts';
+
+interface ChartProps {
+  data: { time: string; value: number }[];
+  colors?: {
+    backgroundColor?: string;
+    lineColor?: string;
+    textColor?: string;
+    areaTopColor?: string;
+    areaBottomColor?: string;
+  };
+}
+
+export const Chart: React.FC<ChartProps> = ({
+  data,
+  colors: {
+    backgroundColor = '#0d1117',
+    lineColor = '#2962FF',
+    textColor = '#8b949e',
+    areaTopColor = '#2962FF',
+    areaBottomColor = 'rgba(41, 98, 255, 0.28)',
+  } = {},
+}) => {
+  const chartContainerRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<IChartApi | null>(null);
+
+  useEffect(() => {
+    if (!chartContainerRef.current) return;
+
+    const handleResize = () => {
+      chartRef.current?.applyOptions({ width: chartContainerRef.current?.clientWidth });
+    };
+
+    const chart = createChart(chartContainerRef.current, {
+      layout: {
+        background: { type: ColorType.Solid, color: backgroundColor },
+        textColor,
+      },
+      grid: {
+        vertLines: { color: '#30363d' },
+        horzLines: { color: '#30363d' },
+      },
+      width: chartContainerRef.current.clientWidth,
+      height: 300,
+    });
+    
+    chartRef.current = chart;
+
+    const newSeries = chart.addAreaSeries({ 
+      lineColor, 
+      topColor: areaTopColor, 
+      bottomColor: areaBottomColor 
+    });
+    
+    // Sort data by time ascending just in case
+    const sortedData = [...data].sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime());
+    newSeries.setData(sortedData);
+
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      chart.remove();
+    };
+  }, [data, backgroundColor, lineColor, textColor, areaTopColor, areaBottomColor]);
+
+  return (
+    <div ref={chartContainerRef} className="w-full h-[300px] border border-[#30363d] rounded-lg overflow-hidden" />
+  );
+};
+</file>
+
+<file path="frontend/.gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+</file>
+
+<file path="frontend/AGENTS.md">
+<!-- BEGIN:nextjs-agent-rules -->
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+<!-- END:nextjs-agent-rules -->
+</file>
+
+<file path="frontend/CLAUDE.md">
+@AGENTS.md
+</file>
+
+<file path="frontend/eslint.config.mjs">
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+</file>
+
+<file path="frontend/next.config.ts">
+import type { NextConfig } from "next";
+import path from "path";
+
+const nextConfig: NextConfig = {
+  experimental: {
+    // Force the frontend root so it doesn't pick up lockfiles in parent directories
+    turbo: {
+      root: path.join(__dirname),
+    }
+  }
+};
+
+export default nextConfig;
+</file>
+
+<file path="frontend/package.json">
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@tailwindcss/typography": "^0.5.20",
+    "axios": "^1.18.1",
+    "lightweight-charts": "^5.2.0",
+    "lucide-react": "^1.24.0",
+    "next": "16.2.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+</file>
+
+<file path="frontend/postcss.config.mjs">
+const config = {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+
+export default config;
+</file>
+
+<file path="frontend/README.md">
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
+
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+</file>
+
+<file path="frontend/tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+</file>
+
+<file path="test_agent.py">
+import os
+import sys
+from dotenv import load_dotenv
+
+sys.path.append(os.path.join(os.getcwd(), 'backend'))
+
+try:
+    from backend.agent import graph
+    from langchain_core.messages import HumanMessage
+    
+    result = graph.invoke({"messages": [HumanMessage(content="Hello")]})
+    print("Success:", result)
+except Exception as e:
+    import traceback
+    traceback.print_exc()
+</file>
+
+</files>
